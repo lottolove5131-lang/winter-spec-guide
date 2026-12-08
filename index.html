@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 겨울가전 전기세 계산기 & 스펙·단점 비교 가이드</title>
+  <meta name="description" content="2026년 한국전력 주택용 누진제 1·2·3단계 기준 욕실 온풍기, 복합식 가습기, 탄소매트, 세탁건조기 월 전기세 계산기와 겨울가전·겨울 해외여행 필수템 스펙 비교 가이드." />
+  <meta property="og:title" content="2026 겨울가전 전기세 계산기 & 스펙 비교 가이드" />
+  <meta property="og:description" content="하루 사용 시간과 소비전력(W)으로 2026 한전 누진제 예상 추가 전기세를 3초 만에 계산하고 겨울가전·여행 필수템 스펙을 비교해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --navy: #122b4d;
+      --blue: #225ea8;
+      --accent: #e8590c;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; word-break: keep-all;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2442 0%, #1d4e89 100%);
+      color: #fff; padding: 38px 20px 44px; text-align: center;
+    }
+    header h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 4vw, 2.2rem); letter-spacing: -0.5px; }
+    header p { margin: 0 auto; max-width: 680px; color: #dbeafe; font-size: 0.98rem; }
+    .notice-bar {
+      background: #fff7ed; border-bottom: 1px solid #fed7aa;
+      color: #9a3412; font-size: 0.85rem; padding: 10px 16px; text-align: center;
+    }
+    main { max-width: 960px; margin: 28px auto 60px; padding: 0 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(15,36,66,0.05);
+    }
+    h2 { margin: 0 0 14px; font-size: 1.32rem; color: var(--navy); border-left: 4px solid var(--blue); padding-left: 11px; }
+    h3 { margin: 18px 0 8px; font-size: 1.06rem; color: var(--navy); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: var(--navy);
+      padding: 8px 13px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn.active, .preset-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    input[type="number"], select {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem;
+    }
+    .result-box {
+      margin-top: 18px; background: #f0f6ff; border: 1px solid #bfdbfe; border-radius: 14px;
+      padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    }
+    .metric { background: #fff; border-radius: 10px; padding: 14px; text-align: center; border: 1px solid #dbeafe; }
+    .metric .lbl { font-size: 0.82rem; color: var(--muted); }
+    .metric .val { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .metric .val.hl { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; color: var(--navy); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .cta {
+      display: inline-block; background: var(--navy); color: #fff; text-decoration: none;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    }
+    .cta.secondary { background: #225ea8; }
+    .cta.warm { background: #c2410c; }
+    .disclaimer { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 24px 16px 40px; border-top: 1px solid var(--border); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 겨울가전 전기세 계산기 & 스펙 비교 가이드",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko"
+  }
+  </script>
+</head>
+<body>
+  <div class="notice-bar">
+    ※ 본 사이트의 추천 링크는 네이버 쇼핑 커넥트·여행 커넥트 활동의 일환으로, 구매·예약 발생 시 일정액의 수수료를 제공받습니다.
+  </div>
+  <header>
+    <h1>2026 겨울가전 전기세 계산기 &amp; 스펙 비교 가이드</h1>
+    <p>소비전력(W)과 하루 사용 시간만 입력하면 2026년 한국전력 주택용 저압 누진제(1·2·3단계) 기준 월 추가 전기요금을 즉시 계산해 드립니다.</p>
+  </header>
+
+  <main>
+    <section class="card" id="calculator">
+      <h2>1. 2026 한전 누진제 월 전기세 계산기</h2>
+      <div class="presets">
+        <button class="preset-btn active" onclick="setPreset(1800, 0.5, this)">욕실 온풍기 PTC (1800W · 30분/일)</button>
+        <button class="preset-btn" onclick="setPreset(150, 10, this)">복합식 가습기 가열모드 (150W · 10시간/일)</button>
+        <button class="preset-btn" onclick="setPreset(400, 10, this)">순수 가열식 가습기 (400W · 10시간/일)</button>
+        <button class="preset-btn" onclick="setPreset(120, 8, this)">탄소매트·온열매트 (120W · 8시간/일)</button>
+        <button class="preset-btn" onclick="setPreset(800, 2, this)">미니 팬히터 (800W · 2시간/일)</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="watts">소비전력 (W)</label>
+          <input type="number" id="watts" value="1800" min="1" max="5000" oninput="calc()" />
+        </div>
+        <div>
+          <label for="hours">하루 사용 시간 (시간)</label>
+          <input type="number" id="hours" value="0.5" min="0.1" max="24" step="0.1" oninput="calc()" />
+        </div>
+        <div>
+          <label for="days">월 사용 일수 (일)</label>
+          <input type="number" id="days" value="30" min="1" max="31" oninput="calc()" />
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">월 추가 전력량</div>
+          <div class="val" id="resKwh">27.0 kWh</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">1단계 구간 (~200kWh)</div>
+          <div class="val" id="resT1">약 4,100원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">2단계 구간 (201~400kWh)</div>
+          <div class="val hl" id="resT2">약 7,000원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">3단계 구간 (400kWh 초과)</div>
+          <div class="val" id="resT3">약 9,800원</div>
+        </div>
+      </div>
+      <p class="disclaimer">* 2026년 한국전력 주택용 저압 단가(전력량요금 + 기후환경요금 9원 + 연료비조정단가 5원)에 부가가치세 10%·전력산업기반기금 2.7%를 합산한 참고 추정치이며, 평소 사용량이 누진 경계(200kWh·400kWh)를 넘으면 기본요금 상승분이 별도 추가될 수 있습니다.</p>
+    </section>
+
+    <section class="card" id="guides">
+      <h2>2. 겨울가전 핵심 스펙·단점 팩트 비교</h2>
+      <table>
+        <thead>
+          <tr><th>품목</th><th>핵심 체크 스펙</th><th>구매 전 확인할 단점·주의점</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>벽걸이 욕실 온풍기 (PTC)</strong></td>
+            <td>IPX2~IPX4 방수 등급, 1800~2000W 순간 난방, 리모컨·타이머</td>
+            <td>하루 30분만 쓰면 2단계 월 약 7천 원대이나, 2시간 이상 켜면 누진 3단계 진입 주의. 샤워기 직수 분사 금지.</td>
+          </tr>
+          <tr>
+            <td><strong>복합식 대용량 가습기 (9L)</strong></td>
+            <td>80℃ PTC 가열 살균 + 초음파 분무, 열풍 자동 건조, 최대 580cc/h</td>
+            <td>순수 가열식 대비 전기세는 절반 이하(약 150W)이나, 만수 시 무게가 커서 상부 급수·무빙휠 활용과 주 1회 통세척 필수.</td>
+          </tr>
+          <tr>
+            <td><strong>일체형 세탁건조기 (인버터)</strong></td>
+            <td>세탁 25kg·건조 18kg 대용량, 히트펌프 저온 제습, 자동 문열림</td>
+            <td>설치 전 현관·다용도실 문폭(최소 75cm 이상)과 배수구 위치·수전 높이 실측 필수.</td>
+          </tr>
+          <tr>
+            <td><strong>초경량 무선청소기</strong></td>
+            <td>본체 무게 1.5~2.2kg, 자동 먼지비움 스테이션, 착탈식 배터리</td>
+            <td>강력 모드 연속 사용 시 런타임이 10~15분 내외로 짧아져 자동·표준 모드 병행 권장.</td>
+          </tr>
+          <tr>
+            <td><strong>겨울 해외여행 기내 필수템</strong></td>
+            <td>20,000mAh 보조배터리(74Wh — 기내 반입 100Wh 이하 기준 충족), 26인치 캐리어, eSIM</td>
+            <td>보조배터리는 위탁 수하물 금지·기내 반입만 가능하며 용량(Wh) 표기 훼손 시 보안검색 제한 가능.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cta-row">
+        <a class="cta" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">겨울가전·해외여행 필수템 스펙 큐레이션 샵 보기 (19종)</a>
+        <a class="cta secondary" href="https://blog.naver.com/lottolove5131/224508085521" target="_blank" rel="noopener">욕실 온풍기 전기세 상세 분석 글 읽기</a>
+      </div>
+      <p class="disclaimer">※ 실시간 변동이 있는 판매가·할인율은 본문에 표기하지 않았습니다. 최신 구성·재고는 연결된 공식 페이지에서 확인해 주세요.</p>
+    </section>
+
+    <section class="card" id="travel">
+      <h2>3. 2026~2027 겨울 해외여행 패키지 vs 자유여행 핵심 정리</h2>
+      <p>겨울 방학·연말 성수기에는 항공권과 현지 투어 교통비가 크게 오르기 때문에, 부모님 동반이나 3~4일 짧은 일정이라면 전용 차량과 핵심 입장권이 포함된 패키지(특히 노쇼핑 일정)의 시간·체력 효율을 함께 비교해 보는 것이 유리합니다.</p>
+      <table>
+        <thead>
+          <tr><th>여행지</th><th>12~1월 날씨 특징</th><th>패키지 체크포인트</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>일본 후쿠오카 · 삿포로</strong></td>
+            <td>후쿠오카 3~11℃(온천·도심), 삿포로 -7~0℃(눈꽃·일루미네이션)</td>
+            <td>온천 1박 포함 여부, 비에이·오타루 전용버스 이동, 유류할증료·가이드 경비 합산 비교</td>
+          </tr>
+          <tr>
+            <td><strong>베트남 다낭 · 푸꾸옥</strong></td>
+            <td>다낭 18~25℃(우기 끝자락), 푸꾸옥 24~31℃(건기 절정·휴양)</td>
+            <td>출발 공항(인천 vs 부산), 바나힐·빈펄 사파리 입장권 및 1일 1마사지·쇼핑 횟수 확인</td>
+          </tr>
+          <tr>
+            <td><strong>대만 타이베이 4일</strong></td>
+            <td>13~20℃(비 잦고 습냉, 우산·레이어드 필수)</td>
+            <td>예스진지 전용버스·타이베이 101 전망대·천등체험 포함 및 쇼핑센터 없는 노쇼핑 여부</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cta-row">
+        <a class="cta warm" href="https://naver.me/FmG7vFXP" target="_blank" rel="noopener">후쿠오카 3일 온천·힐튼 패키지 보기</a>
+        <a class="cta warm" href="https://naver.me/5GcRMsKX" target="_blank" rel="noopener">삿포로 4일 온천·비에이 패키지 보기</a>
+        <a class="cta secondary" href="https://naver.me/5nhURS7x" target="_blank" rel="noopener">다낭 4박 5일 바나힐·호이안 보기</a>
+        <a class="cta secondary" href="https://naver.me/xfbdNsrN" target="_blank" rel="noopener">푸꾸옥 4박 6일 풀패키지 보기</a>
+        <a class="cta" href="https://naver.me/F3EqN2ee" target="_blank" rel="noopener">대만 4일 노쇼핑·101전망대 보기</a>
+      </div>
+      <p class="disclaimer">※ 위 여행 링크는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 일정액의 수수료를 제공받습니다.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Winter Spec Guide · 본 페이지의 전기요금 계산 및 비교 내용은 일반 정보 제공용 참고 자료이며 특정 실존 인물·기업의 내부 정보와 무관합니다.
+  </footer>
+
+  <script>
+    function setPreset(w, h, btn) {
+      document.getElementById('watts').value = w;
+      document.getElementById('hours').value = h;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      calc();
+    }
+    function calc() {
+      const w = Math.max(0, parseFloat(document.getElementById('watts').value) || 0);
+      const h = Math.max(0, parseFloat(document.getElementById('hours').value) || 0);
+      const d = Math.max(1, parseFloat(document.getElementById('days').value) || 30);
+      const kwh = (w * h * d) / 1000;
+      const mult = 1.127; // VAT 10% + Power Fund 2.7%
+      // 2026 KEPCO residential low-voltage unit rates + climate 9 + fuel adj 5
+      const t1 = Math.round((kwh * (120.0 + 9 + 5) * mult) / 100) * 100;
+      const t2 = Math.round((kwh * (214.6 + 9 + 5) * mult) / 100) * 100;
+      const t3 = Math.round((kwh * (307.3 + 9 + 5) * mult) / 100) * 100;
+      document.getElementById('resKwh').textContent = kwh.toFixed(1) + ' kWh';
+      document.getElementById('resT1').textContent = '약 ' + t1.toLocaleString('ko-KR') + '원';
+      document.getElementById('resT2').textContent = '약 ' + t2.toLocaleString('ko-KR') + '원';
+      document.getElementById('resT3').textContent = '약 ' + t3.toLocaleString('ko-KR') + '원';
+    }
+    calc();
+  </script>
+</body>
+</html>
