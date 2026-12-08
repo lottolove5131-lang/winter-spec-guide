@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 전월세 전환율 · 전세대출 이자 vs 월세 비교 계산기 (월세 세액공제 반영)</title>
+  <meta name="description" content="2026년 한국은행 기준금리 기반 법정 전월세 전환율 상한 계산과 전세대출 이자 vs 월세(총급여 8,000만 원 이하 세액공제 15~17% 반영) 실질 주거비 유불리를 3초 만에 비교합니다." />
+  <meta property="og:title" content="2026 전월세 전환율 · 대출이자 vs 월세 비교 계산기" />
+  <meta property="og:description" content="법정 전월세 전환율 적정 월세 계산과 전세대출 이자·월세 세액공제 반영 실부담액 비교를 한 화면에서 바로 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/jeonse-wolse-calculator.html" />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/jeonse-wolse-calculator.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --green:#0f766e; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .notice-bar { background:#fff7ed; border-bottom:1px solid #fed7aa; color:#9a3412; font-size:0.85rem; padding:10px 16px; text-align:center; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:10px 16px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.88rem; font-weight:700; padding:7px 13px; border-radius:999px; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.45rem,4vw,2.1rem); letter-spacing:-0.4px; }
+    header p { margin:0 auto; max-width:720px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { border:1px solid #cbd5e1; background:#f8fafc; color:var(--navy); padding:8px 13px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
+    .preset-btn.active, .preset-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    @media (min-width: 700px) { .span-2 { grid-column: span 2; } }
+    label { display:block; font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#fff; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.25rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    .metric .val.ok { color:var(--green); }
+    .verdict-box { margin-top:14px; padding:14px 16px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-weight:700; font-size:0.96rem; }
+    .verdict-box.warn { background:#fff7ed; border-color:#fed7aa; color:#9a3412; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; font-size:0.9rem; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f8fafc; color:var(--navy); }
+    tr.total-row td { background:#f0f6ff; font-weight:800; color:var(--navy); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 전월세 전환율 · 대출이자 비교 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko"
+  }
+  </script>
+</head>
+<body>
+  <div class="notice-bar">
+    ※ 본 페이지는 네이버 브랜드커넥트 활동의 일환으로, 링크를 통한 구매·예약 시 일정액의 수수료를 제공받습니다.
+  </div>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a href="./gas-cashback.html">도시가스 캐시백</a>
+    <a href="./card-tax.html">카드 25% 공제</a>
+    <a href="./year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="./travel-budget.html">해외여행 예산</a>
+    <a href="./salary-severance.html">연봉·퇴직금</a>
+    <a class="active" href="./jeonse-wolse-calculator.html">전월세 비교</a>
+    <a href="./unemployment-benefit-calculator.html">실업급여</a>
+  </nav>
+  <header>
+    <h1>2026 전월세 전환율 · 대출이자 vs 월세 비교 계산기</h1>
+    <p>주택임대차보호법상 법정 전월세 전환율(한국은행 기준금리 + 2.0%p) 적정 월세 계산과 전세대출 이자 vs 월세 세액공제 반영 실부담액을 한 화면에서 바로 비교합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 2026 법정 전월세 전환율 · 적정 월세 계산기</h2>
+      <div class="presets">
+        <button class="preset-btn active" type="button" onclick="setConvPreset(25000, 10000, 70, this)">전세 2.5억 → 보증금 1억 (월 70만)</button>
+        <button class="preset-btn" type="button" onclick="setConvPreset(20000, 5000, 65, this)">전세 2억 → 보증금 5천 (월 65만)</button>
+        <button class="preset-btn" type="button" onclick="setConvPreset(30000, 10000, 90, this)">전세 3억 → 보증금 1억 (월 90만)</button>
+        <button class="preset-btn" type="button" onclick="setConvPreset(15000, 3000, 55, this)">전세 1.5억 → 보증금 3천 (월 55만)</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="origJeonse">기존 전세 보증금 (만 원)</label>
+          <input id="origJeonse" type="number" step="500" min="0" value="25000" />
+        </div>
+        <div>
+          <label for="newDeposit">전환 후 보증금 (만 원)</label>
+          <input id="newDeposit" type="number" step="500" min="0" value="10000" />
+        </div>
+        <div>
+          <label for="bokRate">한국은행 기준금리 (연 %)</label>
+          <input id="bokRate" type="number" step="0.25" min="0" max="10" value="3.25" />
+        </div>
+        <div>
+          <label for="offerRent">제안받은 월세 (만 원)</label>
+          <input id="offerRent" type="number" step="5" min="0" value="70" />
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">법정 전환율 상한 (기준금리+2%p)</div>
+          <div class="val" id="resLegalRate">5.25%</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">법정 상한 기준 적정 월세</div>
+          <div class="val ok" id="resLegalRent">0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">제안 월세 환산 전환율</div>
+          <div class="val hl" id="resOfferRate">0%</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">법정 상한 대비 월 차액</div>
+          <div class="val" id="resRentGap">0원</div>
+        </div>
+      </div>
+      <div class="verdict-box" id="convVerdict">계산 중...</div>
+      <p class="disclaimer">※ 주택임대차보호법 시행령상 법정 전월세 전환율 상한은 「한국은행 기준금리 + 2.0%p」와 「연 10%」 중 낮은 비율입니다. 법정 상한은 계약 기간 중 전환 또는 갱신 계약에 적용되며, 신규 계약은 시장 시세에 따라 협의할 수 있습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 전세대출 이자 vs 월세(세액공제 반영) 실부담액 비교</h2>
+      <div class="grid-2">
+        <div>
+          <label for="cmpJeonse">전세 보증금 (만 원)</label>
+          <input id="cmpJeonse" type="number" step="500" min="0" value="25000" />
+        </div>
+        <div>
+          <label for="loanAmt">전세대출 금액 (만 원)</label>
+          <input id="loanAmt" type="number" step="500" min="0" value="20000" />
+        </div>
+        <div>
+          <label for="loanRate">전세대출 금리 (연 %)</label>
+          <input id="loanRate" type="number" step="0.1" min="0" max="15" value="3.8" />
+        </div>
+        <div>
+          <label for="cmpDeposit">비교 월세 보증금 (만 원)</label>
+          <input id="cmpDeposit" type="number" step="500" min="0" value="3000" />
+        </div>
+        <div>
+          <label for="cmpRent">비교 월세 금액 (만 원, 관리비 제외)</label>
+          <input id="cmpRent" type="number" step="5" min="0" value="85" />
+        </div>
+        <div>
+          <label for="depositRate">여유자금 예금 금리 (연 %, 세후 반영)</label>
+          <input id="depositRate" type="number" step="0.1" min="0" max="10" value="3.0" />
+        </div>
+        <div class="span-2">
+          <label for="taxBracket">총급여 구간 (월세 세액공제)</label>
+          <select id="taxBracket">
+            <option value="0.17">총급여 5,500만 원 이하 (17% 공제)</option>
+            <option value="0.15" selected>총급여 5,500만~8,000만 원 (15% 공제)</option>
+            <option value="0">총급여 8,000만 원 초과 · 미적용 (0%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">전세 월 실질 부담액</div>
+          <div class="val" id="resJeonseNet">0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">월세 월 실질 부담액 (공제 반영)</div>
+          <div class="val hl" id="resWolseNet">0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">월세 세액공제 월 환산 절감</div>
+          <div class="val ok" id="resCreditMonth">0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">연간 실질 주거비 차액</div>
+          <div class="val" id="resYearDiff">0원</div>
+        </div>
+      </div>
+
+      <div class="verdict-box" id="cmpVerdict">계산 중...</div>
+
+      <table>
+        <thead>
+          <tr><th>비교 항목 (월 환산)</th><th>전세 선택 시</th><th>월세 선택 시</th></tr>
+        </thead>
+        <tbody id="cmpTable"></tbody>
+      </table>
+
+      <p class="disclaimer">※ 여유자금 기회비용은 일반 예금 이자소득세(15.4%)를 차감한 세후 수익률로 산정했으며, 월세 세액공제는 무주택 세대주(요건 충족 세대원)·전용 85㎡ 이하 또는 기준시가 4억 원 이하·전입신고 완료·연 1,000만 원 한도 기준(지방소득세 10% 포함 최대 환급 기준)입니다. 실제 계약 시 전세보증보험료·인지세·중개보수·관리비 차이를 함께 고려하세요.</p>
+
+      <div class="cta-row">
+        <a class="cta" href="./year-end-tax.html">월세 세액공제 · 고향사랑기부제 상세 환급 계산하기 &rarr;</a>
+        <a class="cta secondary" href="./unemployment-benefit-calculator.html">2026 실업급여 수령액 계산기 보기</a>
+        <a class="cta secondary" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">겨울 생활절약·집콕 필수템 큐레이션 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Winter Spec Guide · 본 페이지는 일반 부동산·세법 정보 제공용 참고 계산기이며, 실제 계약·세액 신고는 법률 전문가 및 국세청 홈택스 기준을 따릅니다.
+  </footer>
+
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+
+    function setConvPreset(orig, dep, offer, btn) {
+      document.getElementById("origJeonse").value = orig;
+      document.getElementById("newDeposit").value = dep;
+      document.getElementById("offerRent").value = offer;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      calcConversion();
+    }
+
+    function calcConversion() {
+      const orig = Math.max(0, Number(document.getElementById("origJeonse").value) || 0) * 10000;
+      const dep = Math.max(0, Number(document.getElementById("newDeposit").value) || 0) * 10000;
+      const bok = Math.max(0, Number(document.getElementById("bokRate").value) || 0);
+      const offer = Math.max(0, Number(document.getElementById("offerRent").value) || 0) * 10000;
+
+      const legalRate = Math.min(10, bok + 2.0);
+      const diff = Math.max(0, orig - dep);
+      const legalMonthly = (diff * (legalRate / 100)) / 12;
+      const offerRate = diff > 0 ? ((offer * 12) / diff) * 100 : 0;
+      const gap = offer - legalMonthly;
+
+      document.getElementById("resLegalRate").textContent = legalRate.toFixed(2) + "%";
+      document.getElementById("resLegalRent").textContent = fmt(legalMonthly);
+      document.getElementById("resOfferRate").textContent = diff > 0 ? offerRate.toFixed(2) + "%" : "차액 없음";
+
+      const gapEl = document.getElementById("resRentGap");
+      const verdictEl = document.getElementById("convVerdict");
+      if (diff <= 0) {
+        gapEl.textContent = "0원";
+        verdictEl.className = "verdict-box";
+        verdictEl.textContent = "전환할 보증금 차액이 0원 이하입니다. 기존 전세 보증금이 전환 후 보증금보다 커야 월세 환산이 계산됩니다.";
+        return;
+      }
+
+      if (gap > 100) {
+        gapEl.textContent = "+" + fmt(gap) + " 초과";
+        verdictEl.className = "verdict-box warn";
+        verdictEl.textContent = `제안받은 월세(${fmt(offer)})가 법정 상한(${fmt(legalMonthly)})보다 월 약 ${fmt(gap)} (연 ${fmt(gap * 12)}) 높습니다. 계약 갱신·중도 전환이라면 법정 전환율 상한(${legalRate.toFixed(2)}%) 기준 협의를 검토하세요.`;
+      } else if (gap < -100) {
+        gapEl.textContent = "-" + fmt(Math.abs(gap)) + " 이하";
+        verdictEl.className = "verdict-box";
+        verdictEl.textContent = `제안받은 월세(${fmt(offer)})가 법정 상한(${fmt(legalMonthly)})보다 월 약 ${fmt(Math.abs(gap))} (연 ${fmt(Math.abs(gap) * 12)}) 저렴한 수준입니다.`;
+      } else {
+        gapEl.textContent = "법정 상한 일치";
+        verdictEl.className = "verdict-box";
+        verdictEl.textContent = `제안받은 월세가 법정 전월세 전환율 상한(${legalRate.toFixed(2)}%) 수준과 거의 일치합니다.`;
+      }
+    }
+
+    function calcCompare() {
+      const jeonse = Math.max(0, Number(document.getElementById("cmpJeonse").value) || 0) * 10000;
+      const loan = Math.max(0, Number(document.getElementById("loanAmt").value) || 0) * 10000;
+      const loanRate = Math.max(0, Number(document.getElementById("loanRate").value) || 0);
+      const wolseDep = Math.max(0, Number(document.getElementById("cmpDeposit").value) || 0) * 10000;
+      const wolseRent = Math.max(0, Number(document.getElementById("cmpRent").value) || 0) * 10000;
+      const depRate = Math.max(0, Number(document.getElementById("depositRate").value) || 0);
+      const taxRate = Number(document.getElementById("taxBracket").value) || 0;
+
+      const afterTaxRate = (depRate / 100) * 0.846; // 15.4% interest tax deducted
+      const jeonseEquity = Math.max(0, jeonse - loan);
+      const loanMonthly = (loan * (loanRate / 100)) / 12;
+      const jeonseOpp = (jeonseEquity * afterTaxRate) / 12;
+      const jeonseNet = loanMonthly + jeonseOpp;
+
+      const wolseOpp = (wolseDep * afterTaxRate) / 12;
+      const annualRent = wolseRent * 12;
+      const cappedRent = Math.min(annualRent, 10000000);
+      const annualTaxCredit = cappedRent * taxRate * 1.1; // 국세 + 지방소득세 10%
+      const monthlyTaxCredit = annualTaxCredit / 12;
+      const wolseNet = Math.max(0, wolseRent + wolseOpp - monthlyTaxCredit);
+
+      const monthlyDiff = wolseNet - jeonseNet;
+      const yearlyDiff = Math.abs(monthlyDiff) * 12;
+
+      document.getElementById("resJeonseNet").textContent = fmt(jeonseNet);
+      document.getElementById("resWolseNet").textContent = fmt(wolseNet);
+      document.getElementById("resCreditMonth").textContent = "-" + fmt(monthlyTaxCredit);
+      document.getElementById("resYearDiff").textContent = fmt(yearlyDiff);
+
+      const cmpVerdict = document.getElementById("cmpVerdict");
+      if (monthlyDiff > 100) {
+        cmpVerdict.className = "verdict-box";
+        cmpVerdict.textContent = `실질 주거비 기준 「전세」가 월 약 ${fmt(monthlyDiff)} (연 약 ${fmt(yearlyDiff)}) 더 유리합니다.`;
+      } else if (monthlyDiff < -100) {
+        cmpVerdict.className = "verdict-box warn";
+        cmpVerdict.textContent = `월세 세액공제와 보증금 기회비용을 반영하면 「월세」가 월 약 ${fmt(Math.abs(monthlyDiff))} (연 약 ${fmt(yearlyDiff)}) 더 유리합니다.`;
+      } else {
+        cmpVerdict.className = "verdict-box";
+        cmpVerdict.textContent = "전세와 월세의 실질 월 주거비 부담이 거의 동일합니다. 보증금 반환 안전성과 전세보증보험료를 함께 비교해 보세요.";
+      }
+
+      const rows = [
+        ["월 대출이자 / 명목 월세", fmt(loanMonthly), fmt(wolseRent)],
+        ["묶인 자기자본 기회비용 (세후 예금이자)", `${fmt(jeonseOpp)} (자기자본 ${fmt(jeonseEquity)})`, `${fmt(wolseOpp)} (보증금 ${fmt(wolseDep)})`],
+        ["월세 세액공제 월 환산 절감액", "0원 (해당 없음)", `-${fmt(monthlyTaxCredit)} (연 최대 ${fmt(annualTaxCredit)})`],
+        ["월 실질 주거비 합계", fmt(jeonseNet), fmt(wolseNet)],
+        ["연간 실질 주거비 합계 (12개월)", fmt(jeonseNet * 12), fmt(wolseNet * 12)]
+      ];
+      document.getElementById("cmpTable").innerHTML = rows.map((r, i) =>
+        `<tr class="${i >= 3 ? "total-row" : ""}"><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`
+      ).join("");
+    }
+
+    ["origJeonse", "newDeposit", "bokRate", "offerRent"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcConversion);
+    });
+    ["cmpJeonse", "loanAmt", "loanRate", "cmpDeposit", "cmpRent", "depositRate", "taxBracket"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcCompare);
+      document.getElementById(id).addEventListener("change", calcCompare);
+    });
+
+    calcConversion();
+    calcCompare();
+  </script>
+</body>
+</html>
