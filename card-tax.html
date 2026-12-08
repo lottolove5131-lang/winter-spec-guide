@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말정산 신용카드·체크카드 25% 황금비율 소득공제 계산기</title>
+  <meta name="description" content="2026년 귀속 총급여 25% 문턱, 신용카드(15%)·체크카드(30%)·전통시장/대중교통(40%)·문화/헬스장(30%) 공제율 및 2026 자녀 수별 확대 기본한도(300~400만원)를 3초 만에 계산해 보세요." />
+  <meta property="og:title" content="2026 연말정산 신용카드·체크카드 25% 황금비율 계산기" />
+  <meta property="og:description" content="총급여와 사용 금액을 넣으면 2026 연말정산 신용·체크카드 소득공제액과 예상 절세액을 즉시 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/card-tax.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .notice-bar { background:#fff7ed; border-bottom:1px solid #fed7aa; color:#9a3412; font-size:0.85rem; padding:10px 16px; text-align:center; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:10px 14px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.86rem; font-weight:700; padding:6px 12px; border-radius:999px; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.4rem,4vw,2.05rem); }
+    header p { margin:0 auto; max-width:700px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    label { display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.98rem; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.28rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    .tip-box { margin-top:14px; background:#fefce8; border:1px solid #fde68a; border-radius:12px; padding:14px 16px; font-size:0.92rem; color:#713f12; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="notice-bar">
+    ※ 본 페이지의 추천 링크는 네이버 쇼핑 커넥트·여행 커넥트 활동의 일환으로, 구매·예약 발생 시 일정액의 수수료를 제공받습니다.
+  </div>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a href="./gas-cashback.html">도시가스 캐시백</a>
+    <a class="active" href="./card-tax.html">카드 25% 공제</a>
+    <a href="./year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="./travel-budget.html">해외여행 예산</a>
+  </nav>
+  <header>
+    <h1>2026 연말정산 신용카드·체크카드 25% 황금비율 계산기</h1>
+    <p>국세청 차감 순서(신용카드 15% 우선 충당)와 2026년 자녀 수별 확대 기본한도(최대 400만 원) + 추가공제 통합한도(최대 300만 원)를 반영해 소득공제액과 예상 절세액을 즉시 계산합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 내 2026년 카드 소득공제 시뮬레이터 (단위: 만 원)</h2>
+      <div class="grid-3">
+        <div>
+          <label for="salary">총급여액 (만 원)</label>
+          <input type="number" id="salary" value="5000" min="1000" step="100" oninput="calcCard()" />
+        </div>
+        <div>
+          <label for="kids">기본공제 대상 자녀 수 (2026 확대)</label>
+          <select id="kids" onchange="calcCard()">
+            <option value="0" selected>0명 (7천만 이하 300만 / 초과 250만)</option>
+            <option value="1">1명 (7천만 이하 350만 / 초과 275만)</option>
+            <option value="2">2명 이상 (7천만 이하 400만 / 초과 300만)</option>
+          </select>
+        </div>
+        <div>
+          <label for="taxRate">예상 적용 소득세율 (지방세 포함)</label>
+          <select id="taxRate" onchange="calcCard()">
+            <option value="0.066">6.6% (과세표준 1,400만 이하)</option>
+            <option value="0.165" selected>16.5% (과세표준 1,400만~5,000만)</option>
+            <option value="0.264">26.4% (과세표준 5,000만~8,800만)</option>
+            <option value="0.385">38.5% (과세표준 8,800만~1.5억)</option>
+          </select>
+        </div>
+        <div>
+          <label for="credit">신용카드 사용액 (만 원, 15%)</label>
+          <input type="number" id="credit" value="1300" min="0" step="50" oninput="calcCard()" />
+        </div>
+        <div>
+          <label for="debit">체크카드·현금영수증 (만 원, 30%)</label>
+          <input type="number" id="debit" value="950" min="0" step="50" oninput="calcCard()" />
+        </div>
+        <div>
+          <label for="culture">도서·공연·영화·헬스/수영 (만 원, 30%)</label>
+          <input type="number" id="culture" value="120" min="0" step="10" oninput="calcCard()" />
+        </div>
+        <div>
+          <label for="market">전통시장·대중교통 (만 원, 40%)</label>
+          <input type="number" id="market" value="150" min="0" step="10" oninput="calcCard()" />
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">최저사용금액 (총급여 25%)</div>
+          <div class="val" id="resThresh">-</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">기본공제 인정액 / 한도</div>
+          <div class="val" id="resBase">-</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">추가공제 인정액 / 한도</div>
+          <div class="val" id="resExtra">-</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">총 소득공제 → 예상 절세액</div>
+          <div class="val hl" id="resSave">-</div>
+        </div>
+      </div>
+
+      <div class="tip-box" id="resAdvice">-</div>
+      <p class="disclaimer">* 조세특례제한법 제126조의2 기준: 결제 시점과 무관하게 공제율이 낮은 신용카드(15%)부터 25% 문턱에 우선 충당됩니다. 도서·공연·영화·수영장·헬스장 30% 추가공제는 총급여 7,000만 원 이하 등록업소 지출분 기준이며, 실제 환급액은 산출세액·결정세액 한도에 따라 달라집니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 연말 절세·생활비 방어 함께 확인하기</h2>
+      <div class="cta-row">
+        <a class="cta secondary" href="./year-end-tax.html">고향사랑기부제 20만원 44% · 월세 세액공제 계산기</a>
+        <a class="cta secondary" href="./gas-cashback.html">2026 도시가스 절약 캐시백 환급액 계산기</a>
+        <a class="cta" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">겨울 절전 가전·여행 필수템 스펙 샵 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Winter Spec Guide · 본 계산기는 일반 세법 정보 제공용 시뮬레이터이며 최종 신고는 국세청 홈택스 기준을 따릅니다.
+  </footer>
+
+  <script>
+    function calcCard() {
+      const sal = Math.max(0, parseFloat(document.getElementById('salary').value) || 0);
+      const kids = parseInt(document.getElementById('kids').value, 10) || 0;
+      const taxRate = parseFloat(document.getElementById('taxRate').value) || 0.165;
+      const credit = Math.max(0, parseFloat(document.getElementById('credit').value) || 0);
+      const debit = Math.max(0, parseFloat(document.getElementById('debit').value) || 0);
+      const cultureRaw = Math.max(0, parseFloat(document.getElementById('culture').value) || 0);
+      const market = Math.max(0, parseFloat(document.getElementById('market').value) || 0);
+
+      const under70 = sal <= 7000;
+      const culture = under70 ? cultureRaw : 0;
+      const thresh = sal * 0.25;
+      const totalSpend = credit + debit + cultureRaw + market;
+
+      // Apply 25% threshold deduction in statutory order: credit(15%) -> debit(30%) -> culture(30%) -> market(40%)
+      let rem = thresh;
+      const cUsed = Math.min(credit, rem); rem -= cUsed;
+      const dUsed = Math.min(debit, rem); rem -= dUsed;
+      const culUsed = Math.min(culture, rem); rem -= culUsed;
+      const mUsed = Math.min(market, rem); rem -= mUsed;
+
+      const baseRaw = (credit - cUsed) * 0.15 + (debit - dUsed) * 0.30;
+      const extraRaw = (culture - culUsed) * 0.30 + (market - mUsed) * 0.40;
+
+      const baseCap = under70
+        ? (kids >= 2 ? 400 : kids === 1 ? 350 : 300)
+        : (kids >= 2 ? 300 : kids === 1 ? 275 : 250);
+      const extraCap = under70 ? 300 : 200;
+
+      const baseDed = Math.min(baseRaw, baseCap);
+      const extraDed = Math.min(extraRaw, extraCap);
+      const totalDed = baseDed + extraDed;
+      const estSave = Math.round(totalDed * taxRate * 10) / 10;
+
+      const fmt = v => (Math.round(v * 10) / 10).toLocaleString('ko-KR') + '만 원';
+      document.getElementById('resThresh').textContent = fmt(thresh);
+      document.getElementById('resBase').textContent = fmt(baseDed) + ' / ' + baseCap + '만';
+      document.getElementById('resExtra').textContent = fmt(extraDed) + ' / ' + extraCap + '만';
+      document.getElementById('resSave').textContent = fmt(totalDed) + ' → 약 ' + fmt(estSave);
+
+      let msg = '';
+      if (totalSpend <= thresh) {
+        msg = '현재 총 지출(' + fmt(totalSpend) + ')이 총급여 25% 문턱(' + fmt(thresh) + ') 이하입니다. 문턱 돌파 전까지는 혜택이 좋은 신용카드를 쓰셔도 소득공제 손해가 없습니다.';
+      } else if (baseRaw < baseCap) {
+        const needDebit = Math.ceil((baseCap - baseRaw) / 0.30);
+        msg = '기본공제 한도까지 ' + fmt(baseCap - baseRaw) + ' 여유가 남았습니다. 12월 남은 지출은 체크카드·현금영수증(30%)으로 약 ' + needDebit.toLocaleString('ko-KR') + '만 원 추가 사용 시 기본한도를 가득 채울 수 있습니다.';
+      } else {
+        msg = '기본공제 한도(' + baseCap + '만 원)를 이미 100% 채웠습니다! 추가 환급을 원하시면 전통시장·대중교통(40%)' + (under70 ? ' 및 문화·헬스장(30%)' : '') + ' 추가공제 한도를 활용해 보세요.';
+      }
+      document.getElementById('resAdvice').textContent = msg;
+    }
+    calcCard();
+  </script>
+</body>
+</html>

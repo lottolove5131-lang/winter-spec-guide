@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027 도시가스 절약 캐시백 환급액 계산기 (KOGAS 공식 기준)</title>
+  <meta name="description" content="한국가스공사(KOGAS) 2026~2027 동절기(12~3월) 도시가스 절약 캐시백 3%·10%·20% 절감 구간별 환급 단가(50원·100원·200원/㎥)와 예상 현금 환급액을 3초 만에 계산해 보세요." />
+  <meta property="og:title" content="2026~2027 도시가스 절약 캐시백 환급액 계산기" />
+  <meta property="og:description" content="전년 동절기 가스 사용량과 올해 목표 사용량으로 예상 현금 캐시백을 즉시 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/gas-cashback.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .notice-bar { background:#fff7ed; border-bottom:1px solid #fed7aa; color:#9a3412; font-size:0.85rem; padding:10px 16px; text-align:center; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:10px 14px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.86rem; font-weight:700; padding:6px 12px; border-radius:999px; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.4rem,4vw,2.05rem); }
+    header p { margin:0 auto; max-width:700px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { border:1px solid #cbd5e1; background:#f8fafc; color:var(--navy); padding:8px 13px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
+    .preset-btn.active, .preset-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    label { display:block; font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"] { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.3rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.92rem; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f1f5f9; color:var(--navy); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="notice-bar">
+    ※ 본 페이지의 추천 링크는 네이버 쇼핑 커넥트·여행 커넥트 활동의 일환으로, 구매·예약 발생 시 일정액의 수수료를 제공받습니다.
+  </div>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a class="active" href="./gas-cashback.html">도시가스 캐시백</a>
+    <a href="./card-tax.html">카드 25% 공제</a>
+    <a href="./year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="./travel-budget.html">해외여행 예산</a>
+  </nav>
+  <header>
+    <h1>2026~2027 도시가스 절약 캐시백 환급액 계산기</h1>
+    <p>전년 동절기(12~3월) 사용량 대비 3% 이상만 절약해도 현금으로 돌려주는 한국가스공사(KOGAS) 공식 구간 단가(50원·100원·200원/㎥)를 즉시 계산합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 동절기(12월~3월 4개월 합산) 캐시백 계산기</h2>
+      <div class="presets">
+        <button class="preset-btn active" onclick="setGas(400, 320, this)">2인 가구 (400㎥ → 20% 절감)</button>
+        <button class="preset-btn" onclick="setGas(550, 440, this)">3~4인 아파트 (550㎥ → 20% 절감)</button>
+        <button class="preset-btn" onclick="setGas(600, 520, this)">3~4인 아파트 (600㎥ → 13% 절감)</button>
+        <button class="preset-btn" onclick="setGas(250, 200, this)">1인 원룸·투룸 (250㎥ → 20% 절감)</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="prevGas">전년 동절기 4개월 합산 사용량 (㎥)</label>
+          <input type="number" id="prevGas" value="400" min="10" step="10" oninput="calcGas()" />
+        </div>
+        <div>
+          <label for="currGas">올해 동절기 목표 4개월 사용량 (㎥)</label>
+          <input type="number" id="currGas" value="320" min="0" step="10" oninput="calcGas()" />
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">절감량 / 절감률</div>
+          <div class="val" id="gSaved">-</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">적용 캐시백 단가</div>
+          <div class="val" id="gRate">-</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">예상 현금 캐시백 (최대 30% 인정)</div>
+          <div class="val hl" id="gCash">-</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">가스요금 절감 포함 체감 혜택</div>
+          <div class="val" id="gTotal">-</div>
+        </div>
+      </div>
+      <p class="disclaimer">* KOGAS 도시가스 절약 캐시백 공식 지급 기준: 전년 동절기 대비 3% 이상~10% 미만 50원/㎥, 10% 이상~20% 미만 100원/㎥, 20% 이상~30% 이하 200원/㎥ 지급(30% 초과 절감분은 최대 30%까지만 인정). 체감 혜택은 ㎥당 약 900원 내외 주택용 난방 단가를 단순 참고 합산한 추정치입니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 보일러 온도 1℃ 낮추고 방한 효율 높이는 팁</h2>
+      <table>
+        <thead>
+          <tr><th>실천 항목</th><th>기대 효과</th><th>함께 보면 좋은 도구</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>실내 온도 18~20℃ + 외출 시 2~3℃만 하향</td><td>재가열 가스 낭비 방지 및 7~15% 절감</td><td>방한 이너·플리스 착용 시 체감온도 +2~3℃</td></tr>
+          <tr><td>욕실 샤워 전후 30분만 PTC 온풍기 가동</td><td>보일러 전체 난방 대신 국소 난방</td><td>전기세 계산기로 월 추가요금 사전 확인</td></tr>
+          <tr><td>실내 습도 45~55% 유지</td><td>건조한 겨울철 체감 난방 효율 상승</td><td>복합식 가습기 소비전력 비교</td></tr>
+        </tbody>
+      </table>
+      <div class="cta-row">
+        <a class="cta" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">겨울 방한 플리스·절전 난방 가전 큐레이션 샵 보기</a>
+        <a class="cta secondary" href="./index.html">겨울가전 한전 누진제 전기세 계산기 바로가기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Winter Spec Guide · 본 계산기는 일반 정보 제공용 시뮬레이터이며, 공식 신청은 KOGAS 도시가스 절약 캐시백 홈페이지(k-gascashback.or.kr)에서 진행합니다.
+  </footer>
+
+  <script>
+    function setGas(prev, curr, btn) {
+      document.getElementById('prevGas').value = prev;
+      document.getElementById('currGas').value = curr;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      calcGas();
+    }
+    function calcGas() {
+      const prev = Math.max(1, parseFloat(document.getElementById('prevGas').value) || 0);
+      const curr = Math.max(0, parseFloat(document.getElementById('currGas').value) || 0);
+      const saved = Math.max(0, prev - curr);
+      const pct = (saved / prev) * 100;
+      const cappedSaved = Math.min(saved, prev * 0.30);
+      let unit = 0;
+      if (pct >= 20) unit = 200;
+      else if (pct >= 10) unit = 100;
+      else if (pct >= 3) unit = 50;
+      const cash = Math.round(cappedSaved * unit);
+      const billSave = Math.round(saved * 900);
+      document.getElementById('gSaved').textContent = saved.toFixed(0) + '㎥ (' + pct.toFixed(1) + '%)';
+      document.getElementById('gRate').textContent = unit > 0 ? unit + '원 / ㎥' : '3% 미만 (미대상)';
+      document.getElementById('gCash').textContent = cash.toLocaleString('ko-KR') + '원';
+      document.getElementById('gTotal').textContent = '약 ' + (cash + billSave).toLocaleString('ko-KR') + '원';
+    }
+    calcGas();
+  </script>
+</body>
+</html>
