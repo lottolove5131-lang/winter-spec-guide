@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 겨울 난방가전 전기세 누진제 폭탄 피하는 법 · 소비전력(W) 실전 비교 가이드 | Winter Spec Guide</title>
+  <meta name="description" content="2026 한국전력 주택용 동계 누진구간(0~200 / 201~400 / 401kWh+ · 12~2월 1,000kWh 초과 슈퍼유저 요금 주의)과 욕실 온풍기·카본매트·복합식 가습기 소비전력(W)별 일일 사용시간 전기요금 시뮬레이션 표를 정리했습니다." />
+  <meta property="og:title" content="2026 겨울 난방가전 전기세 누진제 폭탄 피하는 법 · 소비전력(W) 실전 비교 가이드" />
+  <meta property="og:description" content="한전 동계 누진구간과 슈퍼유저 주의 기준, 욕실 온풍기·카본매트·복합식 가습기 소비전력(W)별 월 전기세 시뮬레이션을 한눈에 비교해 보세요." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/guides/winter-electric-bill-guide.html" />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/guides/winter-electric-bill-guide.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --green:#0f766e; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.72; word-break:keep-all; overflow-wrap:break-word; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:10px 16px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.84rem; font-weight:700; padding:6px 12px; border-radius:999px; white-space:nowrap; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:36px 20px 42px; text-align:center; }
+    .eyebrow { display:inline-block; background:rgba(255,255,255,0.14); color:#e0f2fe; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+    header h1 { margin:0 auto 12px; max-width:820px; font-size:clamp(1.45rem,3.8vw,2.1rem); letter-spacing:-0.4px; line-height:1.35; }
+    header p { margin:0 auto; max-width:720px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:24px auto 60px; padding:0 16px; }
+    .breadcrumb { font-size:0.83rem; color:var(--muted); margin:0 0 14px; }
+    .breadcrumb a { color:var(--blue); text-decoration:none; font-weight:600; }
+    .breadcrumb a:hover { text-decoration:underline; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; line-height:1.4; }
+    h3 { margin:18px 0 8px; font-size:1.04rem; color:var(--navy); }
+    p { margin:0 0 12px; }
+    .summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin:14px 0 4px; }
+    .summary-box { background:#f0f6ff; border:1px solid #bfdbfe; border-radius:12px; padding:14px; }
+    .summary-box.warn { background:#fff7ed; border-color:#fed7aa; }
+    .summary-box .k { font-size:0.8rem; font-weight:700; color:var(--blue); margin-bottom:4px; }
+    .summary-box.warn .k { color:#c2410c; }
+    .summary-box .v { font-size:1.18rem; font-weight:800; color:var(--navy); }
+    .summary-box .s { font-size:0.8rem; color:var(--muted); margin-top:4px; }
+    .toc { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin-bottom:22px; }
+    .toc-title { font-size:0.86rem; font-weight:800; color:var(--navy); margin-bottom:8px; }
+    .toc ol { margin:0; padding-left:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:6px 18px; font-size:0.9rem; }
+    .toc a { color:#1d4ed8; text-decoration:none; font-weight:600; }
+    .toc a:hover { text-decoration:underline; }
+    .table-wrap { overflow-x:auto; margin:14px 0; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; min-width:560px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f1f5f9; color:var(--navy); font-weight:700; }
+    tr.hl-row td { background:#eff6ff; font-weight:700; color:#1e3a8a; }
+    tr.warn-row td { background:#fff7ed; font-weight:700; color:#9a3412; }
+    .callout { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:14px 16px; margin:14px 0; color:#065f46; font-size:0.92rem; }
+    .callout.warn { background:#fff7ed; border-color:#fed7aa; color:#9a3412; }
+    .check-list { margin:10px 0 0; padding-left:20px; }
+    .check-list li { margin-bottom:8px; }
+    .cta-box { background:linear-gradient(135deg,#f0f6ff 0%,#e0edff 100%); border:1px solid #bfdbfe; border-radius:14px; padding:18px 20px; margin-top:16px; }
+    .cta-box h3 { margin:0 0 6px; font-size:1.05rem; color:var(--navy); }
+    .cta-box p { margin:0 0 12px; font-size:0.9rem; color:#334155; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .cta.warm { background:#c2410c; }
+    .cta:hover { opacity:0.92; }
+    .faq-list { list-style:none; padding:0; margin:0; }
+    .faq-item { border-bottom:1px solid var(--border); padding:14px 0; }
+    .faq-item:last-child { border-bottom:none; padding-bottom:0; }
+    .faq-q { margin:0 0 6px; font-size:0.98rem; font-weight:800; color:var(--navy); }
+    .faq-a { margin:0; font-size:0.92rem; color:#334155; }
+    .guide-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:12px; }
+    .guide-card { display:block; background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px; text-decoration:none; color:inherit; }
+    .guide-card:hover { border-color:var(--blue); background:#f0f6ff; }
+    .guide-card strong { display:block; color:var(--navy); font-size:0.95rem; margin-bottom:4px; }
+    .guide-card span { font-size:0.83rem; color:var(--muted); }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+    .footer-links { margin-bottom:10px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .footer-links a { color:#475569; text-decoration:none; font-weight:700; }
+    .footer-links a:hover { color:var(--blue); text-decoration:underline; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "2026 겨울 난방가전 전기세 누진제 폭탄 피하는 법 · 소비전력(W) 실전 비교 가이드",
+    "description": "2026 한국전력 동계 누진구간(0~200 / 201~400 / 401kWh+ · 12~2월 슈퍼유저 주의)과 욕실 온풍기·카본매트·복합식 가습기 소비전력별 월 전기세 시뮬레이션 표 및 절전 전략",
+    "inLanguage": "ko",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": {
+      "@type": "Organization",
+      "name": "Winter Spec Guide"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Winter Spec Guide"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://lottolove5131-lang.github.io/winter-spec-guide/guides/winter-electric-bill-guide.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "겨울철(12~2월) 한전 주택용 전기요금 누진구간은 여름과 어떻게 다른가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "여름철(7~8월)은 누진구간이 300kWh·450kWh로 완화되지만, 겨울철(12~2월)은 기타계절 기준인 1단계 0~200kWh, 2단계 201~400kWh, 3단계 401kWh 초과 구간이 그대로 적용됩니다. 특히 12~2월에는 월 1,000kWh를 초과하는 전력량에 슈퍼유저 요금(736.2원/kWh 수준)이 별도 부과됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1,800W 벽걸이 욕실 온풍기를 매일 30분 쓰면 한 달 전기세가 얼마나 나오나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1,800W 제품을 하루 30분(0.5시간)씩 30일 사용하면 월 추가 전력량은 27.0kWh입니다. 2026 한전 주택용 저압 기준 1단계 약 4,100원, 2단계 약 7,000원, 3단계 약 9,800원 수준입니다. 반면 하루 2시간 이상 장시간 가동하면 월 108kWh가 늘어 누진 3단계 진입 위험이 커집니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "복합식 가습기와 순수 가열식 가습기의 월 전기세 차이는 큰가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "하루 10시간씩 30일 사용 기준으로 복합식 가습기 가열모드(약 150W)는 월 45.0kWh(2단계 약 11,600원)인 반면, 순수 가열식 가습기(약 400W)는 월 120.0kWh(2단계 약 30,900원 · 3단계 약 43,500원)로 전력 사용량이 두 배 이상 차이 납니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "보일러 난방비와 전기세를 동시에 줄이는 가장 현실적인 방법은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "실내 전체를 고출력 전열기(2,000W)로 데우기보다 창문 에어캡·문풍지로 외풍을 먼저 막고, 잠자리는 저전력 카본 탄소매트(120W 내외), 욕실은 15~30분 단시간 온풍기 예열로 역할을 분리하는 것이 효과적입니다. 도시가스 절약 캐시백도 함께 신청하면 동절기 절감분 환급까지 챙길 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topnav">
+    <a class="active" href="../index.html">전기세 계산기</a>
+    <a href="../net-salary-2026.html">2026 연봉 실수령액</a>
+    <a href="../weekly-holiday-pay.html">주휴수당·알바</a>
+    <a href="../car-tax-acquisition.html">자동차세·취득세</a>
+    <a href="../jeonse-wolse-calculator.html">전월세 비교</a>
+    <a href="../unemployment-benefit-calculator.html">실업급여</a>
+    <a href="../salary-severance.html">퇴직금 계산기</a>
+    <a href="../year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="../card-tax.html">카드 25% 공제</a>
+    <a href="../gas-cashback.html">도시가스 캐시백</a>
+    <a href="../travel-budget.html">해외여행 예산</a>
+  </nav>
+
+  <header>
+    <span class="eyebrow">2026 동계 전기요금 · 난방 절약 가이드</span>
+    <h1>2026 겨울 난방가전 전기세 누진제 폭탄 피하는 법 · 소비전력(W) 실전 비교 가이드</h1>
+    <p>겨울철은 여름보다 누진구간 문턱이 훨씬 낮아 전열기 한 대만 잘못 켜도 3단계(401kWh+)에 바로 진입합니다. 2026 한전 동계 누진제 구조와 가전별 소비전력(W) 실전 시뮬레이션을 확인하세요.</p>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">홈</a> &rsaquo; 가이드 &rsaquo; 2026 겨울 난방가전 전기세 누진제 가이드
+    </div>
+
+    <nav class="toc" aria-label="문서 목차">
+      <div class="toc-title">이 가이드에서 확인할 내용</div>
+      <ol>
+        <li><a href="#kepco-tiers">2026 한전 동계 누진구간 &amp; 12~2월 슈퍼유저 주의</a></li>
+        <li><a href="#device-sim">겨울 난방·가습 가전 소비전력(W)별 전기세 비교표</a></li>
+        <li><a href="#rules">누진 3단계 진입을 막는 4가지 실전 절전 원칙</a></li>
+        <li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="kepco-tiers">
+      <h2>1. 2026 한국전력 동계 누진구간 (12~2월 · 주택용 저압 기준)</h2>
+      <p>여름철(7~8월)에는 냉방 부담 완화를 위해 1단계가 300kWh, 2단계가 450kWh까지 늘어나지만, <strong>겨울철(12~2월)에는 완화 없이 200kWh·400kWh 기준이 그대로 적용</strong>됩니다. 평소 월 280~330kWh를 쓰는 2~4인 가구라면 전열기 하나가 월 100kWh만 더 써도 곧바로 3단계(기본요금 7,300원 + 높은 전력량 단가)로 뛰어오릅니다.</p>
+
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="k">1단계 (0 ~ 200kWh)</div>
+          <div class="v">120.0원 / kWh</div>
+          <div class="s">기본요금 910원 (1인 가구·절전 구간)</div>
+        </div>
+        <div class="summary-box">
+          <div class="k">2단계 (201 ~ 400kWh)</div>
+          <div class="v">214.6원 / kWh</div>
+          <div class="s">기본요금 1,600원 (일반 2~4인 가구 평균)</div>
+        </div>
+        <div class="summary-box warn">
+          <div class="k">3단계 (401kWh 초과)</div>
+          <div class="v">307.3원 / kWh</div>
+          <div class="s">기본요금 7,300원 (1단계 대비 약 2.56배)</div>
+        </div>
+        <div class="summary-box warn">
+          <div class="k">동계 슈퍼유저 (12~2월)</div>
+          <div class="v">1,000kWh 초과분</div>
+          <div class="s">초과 전력량에 약 736.2원/kWh 할증 부과</div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>12~2월 동계 슈퍼유저 요금 주의:</strong> 12월 1일부터 다음 해 2월 말까지 월 사용량이 <strong>1,000kWh를 초과</strong>하면, 초과 사용분에 대해 3단계 단가의 2배가 넘는 동계 슈퍼유저 단가가 적용됩니다. 전기보일러·전기라디에이터·온풍기를 여러 방에서 동시에 장시간 가동하는 주택·원룸에서는 검침일 중간에 한전 파워플래너 앱으로 누적 kWh를 확인하는 습관이 중요합니다.
+      </div>
+      <p class="disclaimer">※ 실제 고지서에는 구간별 전력량요금 외에 기후환경요금(9원/kWh), 연료비조정단가(5원/kWh), 부가가치세(10%), 전력산업기반기금(2.7%)이 합산됩니다. 아파트 고압 계약 가구는 저압 대비 단가가 소폭 낮게 적용됩니다.</p>
+    </section>
+
+    <section class="card" id="device-sim">
+      <h2>2. 겨울 난방가전 소비전력(W)별 일일 사용시간 시뮬레이션 표</h2>
+      <p>겨울가전 전기세는 단순히 소비전력(W) 숫자만 보고 판단하면 안 됩니다. <strong>소비전력(W) × 하루 사용시간(h) × 30일 ÷ 1,000 = 월 추가 전력량(kWh)</strong> 공식을 적용해 실제 사용 패턴을 곱해 봐야 합니다. 1,800W 온풍기라도 샤워 전 30분만 쓰면 150W 가습기 10시간보다 전기세가 적게 나옵니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>가전 품목 · 사용 시나리오</th>
+              <th>월 추가 전력량</th>
+              <th>1단계 (~200kWh)</th>
+              <th>2단계 (201~400kWh)</th>
+              <th>3단계 (401kWh+)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl-row">
+              <td><strong>욕실 온풍기 PTC (1,800W · 30분/일)</strong></td>
+              <td>27.0 kWh</td>
+              <td>약 4,100원</td>
+              <td>약 7,000원</td>
+              <td>약 9,800원</td>
+            </tr>
+            <tr class="warn-row">
+              <td><strong>욕실 온풍기 PTC (1,800W · 2시간/일 과사용)</strong></td>
+              <td>108.0 kWh</td>
+              <td>약 16,300원</td>
+              <td>약 27,800원</td>
+              <td>약 39,100원</td>
+            </tr>
+            <tr class="hl-row">
+              <td><strong>카본 탄소매트 (120W · 8시간/일)</strong></td>
+              <td>28.8 kWh</td>
+              <td>약 4,300원</td>
+              <td>약 7,400원</td>
+              <td>약 10,400원</td>
+            </tr>
+            <tr>
+              <td><strong>복합식 가습기 가열모드 (150W · 10시간/일)</strong></td>
+              <td>45.0 kWh</td>
+              <td>약 6,800원</td>
+              <td>약 11,600원</td>
+              <td>약 16,300원</td>
+            </tr>
+            <tr>
+              <td><strong>순수 가열식 가습기 (400W · 10시간/일)</strong></td>
+              <td>120.0 kWh</td>
+              <td>약 18,100원</td>
+              <td>약 30,900원</td>
+              <td>약 43,500원</td>
+            </tr>
+            <tr>
+              <td><strong>미니 팬히터 (800W · 2시간/일)</strong></td>
+              <td>48.0 kWh</td>
+              <td>약 7,200원</td>
+              <td>약 12,400원</td>
+              <td>약 17,400원</td>
+            </tr>
+            <tr class="warn-row">
+              <td><strong>전기 컨벡터·라디에이터 (2,000W · 4시간/일)</strong></td>
+              <td>240.0 kWh</td>
+              <td>약 36,200원</td>
+              <td>약 61,800원</td>
+              <td>약 86,900원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">※ 2026년 한국전력 주택용 저압 단가(전력량요금 + 기후환경요금 9원 + 연료비조정단가 5원)에 부가가치세 10%·전력산업기반기금 2.7%를 합산한 추정치입니다. 카본매트·PTC 온풍기는 설정 온도 도달 후 출력이 조절되는 특성상 실제 사용량은 정격 최대치보다 낮아질 수 있습니다.</p>
+
+      <div class="cta-box">
+        <h3>우리 집 가전 소비전력(W)과 사용시간으로 직접 계산하기</h3>
+        <p>보유 중인 난방가전·가습기의 라벨 소비전력(W)을 입력해 1·2·3단계별 예상 추가 전기세를 3초 만에 계산하고, 동절기 도시가스 캐시백과 겨울 살림 스펙 모음도 함께 확인해 보세요.</p>
+        <div class="cta-row">
+          <a class="cta" href="../index.html">2026 한전 누진제 전기세 계산기 &rarr;</a>
+          <a class="cta secondary" href="../gas-cashback.html">도시가스 절약 캐시백 계산기</a>
+          <a class="cta warm" href="../picks/home/">겨울 살림 제품 스펙 모음 (7종) 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="rules">
+      <h2>3. 누진 3단계 폭탄을 피하는 4가지 실전 절전 원칙</h2>
+      <ul class="check-list">
+        <li><strong>① 고출력(1,500~2,000W) 가전은 타이머로 15~30분 단시간만 사용:</strong> 벽걸이 욕실 온풍기나 팬히터는 샤워 전·기상 직후 짧게 공기를 데우는 용도로 쓸 때 효율이 높습니다. 방 전체를 하루 종일 데우는 용도로 쓰면 2~3일 만에 한 달 치 절약분이 사라집니다.</li>
+        <li><strong>② 수면 보온은 보일러·온풍기 대신 저전력 카본매트(100~150W):</strong> 밤새 8시간을 켜도 월 28~30kWh 안팎(2단계 약 7천 원대)에 불과해, 실내 보일러 설정 온도를 1~2℃ 낮추면서도 체감 보온을 유지하기 좋습니다.</li>
+        <li><strong>③ 가습기는 가열식 단일보다 복합식·기화식 소비전력 비교:</strong> 겨울철 밤마다 8~10시간 가동하는 가습기는 누적 전력량 차이가 큽니다. 순수 가열식(400W)과 복합식 가열살균(150W 내외)의 월 전력량 차이만 75kWh에 달합니다.</li>
+        <li><strong>④ 전열기 추가 전에 창문 단열·문풍지로 외풍부터 차단:</strong> 창가 단열 에어캡과 현관·방문 문풍지는 전력 소비가 0W이면서 실내 열 손실을 줄여 보일러와 난방가전 가동 시간을 동시에 낮춰 줍니다.</li>
+      </ul>
+      <div class="callout">
+        <strong>가스비 + 전기세 동시 절약 팁:</strong> 한국가스공사 동절기 「도시가스 절약 캐시백」에 사전 신청해 두고, 전년 동절기(12~3월) 대비 가스 사용량을 3% 이상 줄이면 절감 구간에 따라 ㎥당 50원~200원의 현금 환급을 받을 수 있습니다.
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="../index.html">전기세 계산기로 이동 &rarr;</a>
+        <a class="cta secondary" href="../gas-cashback.html">도시가스 캐시백 환급액 계산</a>
+        <a class="cta warm" href="../picks/home/">겨울살림픽 제품 스펙 모음</a>
+      </div>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>4. 자주 묻는 질문 (FAQ)</h2>
+      <ul class="faq-list">
+        <li class="faq-item">
+          <p class="faq-q">Q1. 우리 집이 현재 누진 몇 단계인지 어떻게 확인하나요?</p>
+          <p class="faq-a">아파트 관리비 고지서나 한전 전기요금 청구서의 「당월 사용량(kWh)」을 보면 됩니다. 월 200kWh 이하면 1단계, 201~400kWh면 2단계, 401kWh를 넘으면 3단계입니다. 원격검침(AMI) 계량기가 설치된 세대는 한전 파워플래너 앱에서 실시간 누적 사용량과 예상 요금을 확인할 수 있습니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q2. 200kWh나 400kWh 경계를 딱 1kWh만 넘어도 요금이 크게 오르나요?</p>
+          <p class="faq-a">전력량 단가는 경계를 넘은 1kWh에만 다음 단계 단가가 적용되지만, <strong>기본요금</strong>은 해당 구간 최고 단계 금액으로 한 번에 올라갑니다. 특히 400kWh를 넘어 3단계가 되면 기본요금이 1,600원에서 7,300원으로 5,700원(세금 포함 약 6,400원대) 즉시 증가하므로 400kWh 선 관리가 핵심입니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q3. 난방텐트·창문 에어캡·문풍지가 실제 난방비에 도움이 되나요?</p>
+          <p class="faq-a">단열 성능이 떨어지는 구축 아파트나 외벽 원룸에서는 창문과 문틈을 통한 열 손실 비중이 큽니다. 외풍을 막아 실내 온도 하락 속도를 늦추면 보일러 재가동 횟수와 보조 전열기 사용 시간을 줄여 전기·가스 요금을 함께 완화할 수 있습니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q4. 대가족·다자녀·출산 가구는 전기요금 복지할인을 받을 수 있나요?</p>
+          <p class="faq-a">주민등록표상 가구원 5인 이상 대가족, 3자녀 이상 다자녀 가구, 출생일로부터 3년 미만 영아 포함 출산 가구는 한전 복지할인(월 한도 내 30% 감면 등) 대상이 될 수 있으므로 한전ON 또는 고객센터(123)에서 신청 여부를 확인해 보는 것이 좋습니다.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>함께 읽으면 좋은 2026 핵심 절세·생활비 가이드</h2>
+      <div class="guide-links">
+        <a class="guide-card" href="./salary-2026-guide.html">
+          <strong>2026년 연봉별 실수령액 총정리 · 4대보험 절세 가이드</strong>
+          <span>연봉 3,000만~1억 원 실수령액표, 4대보험 실요율, 비과세 식대·자녀공제 핵심</span>
+        </a>
+        <a class="guide-card" href="./car-tax-prepay-2026.html">
+          <strong>2026 자동차세 1월 연납 할인 · 위택스 신청 총정리</strong>
+          <span>1·3·6·9월 공제율 비교표, 차령 3~12년 경감률, 전기차·다자녀 취득세 요약</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../picks/home/">겨울 살림 가이드</a>
+    </div>
+    <div>© 2026 Winter Spec Guide · 본 페이지의 전기요금 시뮬레이션 및 절전 가이드는 일반 정보 제공용 참고 자료이며, 실제 청구 금액은 한국전력공사 및 아파트 관리사무소 검침 기준을 따릅니다. 특정 실존 인물·기업의 내부 정보와 무관합니다.</div>
+  </footer>
+</body>
+</html>
