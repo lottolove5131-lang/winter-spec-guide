@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 자동차세 · 취득세 계산기 (cc별 세율·연납 공제·차령경감·전기차·경차·다자녀)</title>
+  <meta name="description" content="2026년 비영업 승용차 배기량(cc)별 자동차세·지방교육세 30%·차령별 경감(5~50%)·연납 공제·전기차 정액 13만 원과 신차·중고차 취득세(7%·경차 75만·전기차 140만·다자녀 감면)를 3초 만에 계산합니다." />
+  <meta property="og:title" content="2026 자동차세 · 취득세 계산기 (연납·차령경감·전기차·다자녀)" />
+  <meta property="og:description" content="배기량과 차량 연식만 입력하면 2026 자동차세 연납 할인액과 차령별 경감표, 신차·중고차 취득세까지 한 번에 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/car-tax-acquisition.html" />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/car-tax-acquisition.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --green:#0f766e; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:10px 16px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.84rem; font-weight:700; padding:6px 12px; border-radius:999px; white-space:nowrap; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.45rem,4vw,2.1rem); letter-spacing:-0.4px; }
+    header p { margin:0 auto; max-width:740px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { border:1px solid #cbd5e1; background:#f8fafc; color:var(--navy); padding:8px 13px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
+    .preset-btn.active, .preset-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+    label { display:block; font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#fff; }
+    input:disabled { background:#f1f5f9; color:#94a3b8; cursor:not-allowed; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.26rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    .metric .val.ok { color:var(--green); }
+    .metric .sub { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+    .info-pill { margin-top:14px; padding:13px 16px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; font-size:0.92rem; color:#065f46; font-weight:700; }
+    .table-wrap { overflow-x:auto; margin-top:14px; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; min-width:500px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f8fafc; color:var(--navy); }
+    tr.hl-row td { background:#eff6ff; font-weight:800; color:#1d4ed8; }
+    .faq-list { list-style:none; padding:0; margin:0; }
+    .faq-item { border-bottom:1px solid var(--border); padding:14px 0; }
+    .faq-item:last-child { border-bottom:none; padding-bottom:0; }
+    .faq-q { margin:0 0 6px; font-size:0.98rem; font-weight:800; color:var(--navy); }
+    .faq-a { margin:0; font-size:0.92rem; color:#334155; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+    .footer-links { margin-bottom:10px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .footer-links a { color:#475569; text-decoration:none; font-weight:700; }
+    .footer-links a:hover { color:var(--blue); text-decoration:underline; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 자동차세 · 취득세 계산기",
+    "url": "https://lottolove5131-lang.github.io/winter-spec-guide/car-tax-acquisition.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko",
+    "description": "2026년 비영업 승용차 cc당 세율, 지방교육세 30%, 차령별 경감, 연납 공제, 전기차 정액 및 자동차 취득세(경차·전기차·하이브리드·다자녀) 계산기"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "비영업 승용차 배기량(cc)별 자동차세 세율은 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1,000cc 이하는 cc당 80원, 1,600cc 이하는 cc당 140원, 1,600cc 초과는 cc당 200원이 전체 배기량에 적용되며 여기에 지방교육세 30%가 합산됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "전기차 자동차세는 배기량과 관계없이 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "비영업용 전기차는 차급·가격과 무관하게 그 밖의 승용차 기준 정액 본세 10만 원 + 지방교육세 3만 원 = 연 13만 원이 부과되며, 차령별 경감은 적용되지 않으나 1월 연납 공제는 받을 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 자동차세 1월 연납 시 할인율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "연납 공제율 5%가 적용되어 1월 연납 시 1월분을 제외한 2~12월분(11/12)의 5%인 약 4.58%를 절약할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "신차·중고차 구매 시 자동차 취득세율과 감면 혜택은 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "비영업 승용차 기본 취득세율은 7%입니다. 경차(4%)는 최대 75만 원, 전기차(7%)는 최대 140만 원 감면이 적용되며, 하이브리드 취득세 감면은 단계적 종료(일몰) 여부에 따라 지자체 공고를 확인해야 합니다. 2자녀(50%, 최대 70만 원)·3자녀 이상(최대 140만 원 또는 7인승 이상 면제) 다자녀 감면도 중복 불가 조건으로 선택 적용할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2026.html">2026 연봉 실수령액</a>
+    <a href="./weekly-holiday-pay.html">주휴수당·알바</a>
+    <a class="active" href="./car-tax-acquisition.html">자동차세·취득세</a>
+    <a href="./jeonse-wolse-calculator.html">전월세 비교</a>
+    <a href="./unemployment-benefit-calculator.html">실업급여</a>
+    <a href="./salary-severance.html">퇴직금 계산기</a>
+    <a href="./year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="./card-tax.html">카드 25% 공제</a>
+    <a href="./gas-cashback.html">도시가스 캐시백</a>
+    <a href="./travel-budget.html">해외여행 예산</a>
+  </nav>
+
+  <header>
+    <h1>2026 자동차세 · 취득세 계산기</h1>
+    <p>비영업 승용차 cc당 세율·지방교육세 30%·차령별 경감(5~50%)·연납 공제·전기차 정액 13만 원과 신차·중고차 취득세(경차·전기차·하이브리드·다자녀 감면)를 한 화면에서 바로 계산합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 2026 자동차세 계산기 (연납 공제 · 차령 경감 · 전기차)</h2>
+      <div class="presets">
+        <button class="preset-btn active" type="button" onclick="setCarTaxPreset('noncomm', 1998, 2026, 'jan', this)">중형 2.0 (1,998cc · 신차)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 1598, 2022, 'jan', this)">준중형 1.6 (1,598cc · 5년차)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 998, 2026, 'jan', this)">경차 (998cc · 신차)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('ev', 0, 2026, 'jan', this)">전기차 (정액 13만 원)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 3470, 2019, 'jan', this)">대형 3.5 (3,470cc · 8년차)</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="carType">차량 용도 · 동력 구분</label>
+          <select id="carType">
+            <option value="noncomm" selected>비영업용 승용차 (내연기관·하이브리드)</option>
+            <option value="ev">비영업용 전기차 (배기량 무관 정액)</option>
+            <option value="comm">영업용 승용차 (택시·렌터카)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cc">배기량 (cc)</label>
+          <input id="cc" type="number" step="10" min="500" max="7000" value="1998" />
+        </div>
+        <div>
+          <label for="regYear">최초 등록 연도 (2026년 기준 차령 계산)</label>
+          <select id="regYear">
+            <option value="2026" selected>2026년 (1년차 · 경감 0%)</option>
+            <option value="2025">2025년 (2년차 · 경감 0%)</option>
+            <option value="2024">2024년 (3년차 · 경감 5%)</option>
+            <option value="2023">2023년 (4년차 · 경감 10%)</option>
+            <option value="2022">2022년 (5년차 · 경감 15%)</option>
+            <option value="2021">2021년 (6년차 · 경감 20%)</option>
+            <option value="2020">2020년 (7년차 · 경감 25%)</option>
+            <option value="2019">2019년 (8년차 · 경감 30%)</option>
+            <option value="2018">2018년 (9년차 · 경감 35%)</option>
+            <option value="2017">2017년 (10년차 · 경감 40%)</option>
+            <option value="2016">2016년 (11년차 · 경감 45%)</option>
+            <option value="2015">2015년 이전 (12년차 이상 · 최대 50%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="prepay">연납 신청 시기 (공제율 5% 기준)</label>
+          <select id="prepay">
+            <option value="none">미신청 (6월·12월 정기분 분납)</option>
+            <option value="jan" selected>1월 연납 (2~12월분 5% · 약 4.58% 할인)</option>
+            <option value="mar">3월 연납 (4~12월분 5% · 약 3.75% 할인)</option>
+            <option value="jun">6월 연납 (7~12월분 5% · 약 2.50% 할인)</option>
+            <option value="sep">9월 연납 (10~12월분 5% · 약 1.25% 할인)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">최종 연간 납부 자동차세</div>
+          <div class="val hl" id="resCarFinal">0원</div>
+          <div class="sub" id="resCarPrepayNote">1월 연납 할인 반영</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">연납 공제 전 연세액</div>
+          <div class="val" id="resCarAnnual">0원</div>
+          <div class="sub" id="resCarHalf">반기 정기분 각 0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">본세 / 지방교육세(30%)</div>
+          <div class="val" id="resCarBaseEdu">0원</div>
+          <div class="sub" id="resCarRateNote">cc당 200원 · 경감 0%</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">연납 절약 금액</div>
+          <div class="val ok" id="resCarSave">0원</div>
+          <div class="sub" id="resCarSavePct">약 4.58% 절감</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>차령 구간</th>
+              <th>차령 경감률</th>
+              <th>정기분 연세액 (지방교육세 포함)</th>
+              <th>1월 연납 시 납부액 (약 4.58%↓)</th>
+            </tr>
+          </thead>
+          <tbody id="ageTaxTable"></tbody>
+        </table>
+      </div>
+      <p class="disclaimer">※ 비영업 승용차 자동차세는 1,000cc 이하 80원/cc, 1,600cc 이하 140원/cc, 1,600cc 초과 200원/cc에 지방교육세 30%를 합산합니다. 연세액이 10만 원 이하인 경차 등은 6월에 전액 일괄 고지됩니다. 전기차는 차령 경감이 미적용되나 연납 공제는 적용됩니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 2026 자동차 취득세 계산기 (신차 · 중고차 · 경차 · 전기차 · 다자녀)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="carPrice">차량 취득가액 (만 원 · 부가세 제외 공급가액)</label>
+          <input id="carPrice" type="number" step="100" min="100" max="50000" value="3500" />
+        </div>
+        <div>
+          <label for="acqCategory">차종 · 친환경 구분</label>
+          <select id="acqCategory">
+            <option value="sedan" selected>비영업 승용차 (일반 내연기관 · 7%)</option>
+            <option value="compact">경차 1,000cc 이하 (4% · 최대 75만 원 감면)</option>
+            <option value="ev">전기차 · 수소차 (7% · 최대 140만 원 감면)</option>
+            <option value="hybrid">하이브리드 승용차 (7% · 감면 일몰 반영)</option>
+            <option value="van">비영업 승합·화물차 (5%)</option>
+            <option value="comm">영업용 차량 (4%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="multiChild">다자녀 양육자 감면 (만 18세 미만)</label>
+          <select id="multiChild">
+            <option value="none" selected>해당 없음</option>
+            <option value="child2">2자녀 가구 (취득세 50% 감면 · 최대 70만 원)</option>
+            <option value="child3_6">3자녀 이상 · 6인승 이하 승용 (최대 140만 원)</option>
+            <option value="child3_7">3자녀 이상 · 7인승 이상 승용/승합 (전액 면제)</option>
+          </select>
+        </div>
+        <div>
+          <label for="purchaseType">구매 구분 (참고)</label>
+          <select id="purchaseType">
+            <option value="new" selected>신차 (세금계산서 공급가액 기준)</option>
+            <option value="used">중고차 (실거래가 vs 시가표준액 중 큰 금액)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">최종 예상 납부 취득세</div>
+          <div class="val hl" id="resAcqFinal">0원</div>
+          <div class="sub" id="resAcqEffRate">실효 세율 7.0%</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">감면 전 산출 취득세</div>
+          <div class="val" id="resAcqRaw">0원</div>
+          <div class="sub" id="resAcqBaseRate">기본 세율 7%</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">적용 감면 금액</div>
+          <div class="val ok" id="resAcqDiscount">0원</div>
+          <div class="sub" id="resAcqRule">감면 미적용</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">등록 시 참고 부대비용</div>
+          <div class="val" id="resAcqTotalEst">0원</div>
+          <div class="sub">취득세 + 인지·번호판 약 5만 원</div>
+        </div>
+      </div>
+
+      <div class="info-pill" id="acqGuideNote">안내 문구 로딩 중...</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>차량 구분</th>
+              <th>기본 취득세율</th>
+              <th>2026 감면 한도 안내</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>일반 비영업 승용차</strong></td>
+              <td>7%</td>
+              <td>일반 감면 없음</td>
+              <td>신차는 부가세 제외 공급가액 기준</td>
+            </tr>
+            <tr>
+              <td><strong>경차 (1,000cc 이하)</strong></td>
+              <td>4%</td>
+              <td>최대 75만 원 감면</td>
+              <td>차량가 약 1,875만 원 이하 시 취득세 0원</td>
+            </tr>
+            <tr>
+              <td><strong>전기차 · 수소차</strong></td>
+              <td>7%</td>
+              <td>최대 140만 원 감면</td>
+              <td>지방세특례제한법 연장 기준 확인</td>
+            </tr>
+            <tr>
+              <td><strong>하이브리드 승용차</strong></td>
+              <td>7%</td>
+              <td>감면 축소·일몰 안내 (0원 기준)</td>
+              <td>구 40만 원 감면 종료 여부 지자체 확인 필수</td>
+            </tr>
+            <tr>
+              <td><strong>다자녀 가구 (2·3자녀)</strong></td>
+              <td>7% (승합 5%)</td>
+              <td>2자녀 50%(최대 70만) / 3자녀 140만~면제</td>
+              <td>친환경·경차 감면과 중복 불가 (유리한 1개 선택)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cta-row">
+        <a class="cta" href="./net-salary-2026.html">2026 연봉 실수령액 계산기 &rarr;</a>
+        <a class="cta secondary" href="./card-tax.html">신차 할부·카드 25% 공제 계산기</a>
+        <a class="cta secondary" href="./picks/home/">생활·차량 절약 아이템 가이드</a>
+      </div>
+      <p class="disclaimer">※ 지역개발채권(공채) 매입·할인 비용은 등록 지역(서울·경기·지방)과 배기량·차종에 따라 별도로 발생하며, 1,600cc 미만 비영업 승용차는 전국 공채 매입이 면제됩니다. 최종 세액은 위택스(Wetax) 및 관할 차량등록사업소 고지 금액을 확인하세요.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. 2026 자동차세 · 취득세 자주 묻는 질문 (FAQ)</h2>
+      <ul class="faq-list">
+        <li class="faq-item">
+          <p class="faq-q">Q1. 1월 연납을 신청했다가 연중에 차를 팔면 낸 세금을 돌려받나요?</p>
+          <p class="faq-a">네. 연납 후 차량을 매도하거나 폐차하면 소유권 이전일(말소일) 이후 잔여 기간만큼 일할 계산되어 환급됩니다. 위택스나 관할 지자체 세무과에서 간편하게 환급 계좌를 신청할 수 있습니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q2. 하이브리드 차량은 자동차세와 취득세 혜택이 어떻게 되나요?</p>
+          <p class="faq-a">하이브리드 차량의 자동차세는 내연기관 엔진 배기량(cc) 기준으로 동일하게 부과됩니다(예: 1.6 하이브리드는 1,598cc × 140원 + 지방교육세 30%). 취득세 감면은 단계적 축소·일몰 대상이므로 출고 시점의 지방세특례제한법 개정 여부를 반드시 확인하세요.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q3. 전기차와 다자녀 감면을 동시에 중복 적용할 수 있나요?</p>
+          <p class="faq-a">지방세특례제한법상 동일한 과세대상에 둘 이상의 감면 규정이 적용될 때는 중복 적용이 불가하며, 납세자에게 가장 유리한 감면 1가지만 선택 적용됩니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q4. 중고차 살 때 취득세 기준 금액은 계약서 금액인가요?</p>
+          <p class="faq-a">신고한 실거래가와 행정안전부가 정한 차량 시가표준액(기준가액 × 연식별 잔가율)을 비교해 더 큰 금액에 취득세율이 부과됩니다.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="./index.html">홈</a>
+      <a href="./about.html">사이트 소개</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./picks/home/">겨울 살림 가이드</a>
+    </div>
+    <div>© 2026 Winter Spec Guide · 본 페이지는 2026년 지방세법 기준 일반 정보 제공용 참고 계산기이며, 실제 납부 세액은 위택스(Wetax) 및 관할 지자체 고지서를 따릅니다.</div>
+  </footer>
+
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+    const floor10 = (n) => Math.floor(Math.max(0, n) / 10) * 10;
+
+    function getPrepayDiscountFactor(prepay) {
+      // 2025년 이후 연납 공제율 5% 유지 기준 (잔여 월수 비율 × 5%)
+      if (prepay === "jan") return (11 / 12) * 0.05; // ~4.583%
+      if (prepay === "mar") return (9 / 12) * 0.05;  // 3.75%
+      if (prepay === "jun") return (6 / 12) * 0.05;  // 2.50%
+      if (prepay === "sep") return (3 / 12) * 0.05;  // 1.25%
+      return 0;
+    }
+
+    function calcCarTaxForAge(carType, cc, ageYears) {
+      let basePerCc = 0;
+      let rawBase = 0;
+      let eduRate = 0.3;
+      let ageDiscPct = 0;
+
+      if (carType === "ev") {
+        rawBase = 100000;
+        eduRate = 0.3;
+        ageDiscPct = 0; // 전기차 차령 경감 미적용
+      } else if (carType === "comm") {
+        if (cc <= 1600) basePerCc = 18;
+        else if (cc <= 2500) basePerCc = 19;
+        else basePerCc = 24;
+        rawBase = cc * basePerCc;
+        eduRate = 0; // 영업용 지방교육세 비과세
+        ageDiscPct = 0;
+      } else {
+        if (cc <= 1000) basePerCc = 80;
+        else if (cc <= 1600) basePerCc = 140;
+        else basePerCc = 200;
+        rawBase = cc * basePerCc;
+        eduRate = 0.3;
+        ageDiscPct = ageYears <= 2 ? 0 : Math.min(50, (ageYears - 2) * 5);
+      }
+
+      const baseAfterAge = floor10(rawBase * (1 - ageDiscPct / 100));
+      const eduTax = floor10(baseAfterAge * eduRate);
+      const annualTotal = baseAfterAge + eduTax;
+      return { basePerCc, baseAfterAge, eduTax, annualTotal, ageDiscPct };
+    }
+
+    function setCarTaxPreset(type, cc, regYear, prepay, btn) {
+      document.getElementById("carType").value = type;
+      if (cc > 0) document.getElementById("cc").value = cc;
+      document.getElementById("regYear").value = String(regYear);
+      document.getElementById("prepay").value = prepay;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      calcCarTax();
+    }
+
+    function calcCarTax() {
+      const carType = document.getElementById("carType").value;
+      const ccInput = document.getElementById("cc");
+      ccInput.disabled = carType === "ev";
+      const cc = Math.max(0, Number(ccInput.value) || 0);
+      const regYear = Number(document.getElementById("regYear").value) || 2026;
+      const prepay = document.getElementById("prepay").value;
+
+      const ageYears = Math.max(1, 2026 - regYear + 1);
+      const r = calcCarTaxForAge(carType, cc, ageYears);
+      const discFactor = getPrepayDiscountFactor(prepay);
+      const saveAmt = floor10(r.annualTotal * discFactor);
+      const finalAmt = Math.max(0, r.annualTotal - saveAmt);
+
+      document.getElementById("resCarFinal").textContent = fmt(finalAmt);
+      document.getElementById("resCarPrepayNote").textContent = prepay === "none"
+        ? "정기분 (6월·12월 분할 납부)"
+        : `${prepay === "jan" ? "1월" : prepay === "mar" ? "3월" : prepay === "jun" ? "6월" : "9월"} 연납 할인 반영`;
+      document.getElementById("resCarAnnual").textContent = fmt(r.annualTotal);
+      document.getElementById("resCarHalf").textContent = r.annualTotal <= 100000
+        ? "연 10만 원 이하: 6월 일괄 고지"
+        : `정기분 반기 각 ${fmt(r.annualTotal / 2)}`;
+      document.getElementById("resCarBaseEdu").textContent = `${fmt(r.baseAfterAge)} / ${fmt(r.eduTax)}`;
+      document.getElementById("resCarRateNote").textContent = carType === "ev"
+        ? "전기차 정액 (차령 경감 미적용)"
+        : carType === "comm"
+          ? `영업용 cc당 ${r.basePerCc}원 · 교육세 비과세`
+          : `cc당 ${r.basePerCc}원 · ${ageYears >= 12 ? "12년차+" : ageYears + "년차"} 경감 ${r.ageDiscPct}%`;
+      document.getElementById("resCarSave").textContent = fmt(saveAmt);
+      document.getElementById("resCarSavePct").textContent = discFactor > 0
+        ? `약 ${(discFactor * 100).toFixed(2)}% 절감`
+        : "연납 미신청 (0%)";
+
+      const sampleAges = [1, 3, 5, 7, 9, 11, 12];
+      const janFactor = getPrepayDiscountFactor("jan");
+      document.getElementById("ageTaxTable").innerHTML = sampleAges.map(a => {
+        const row = calcCarTaxForAge(carType, cc, a);
+        const janSave = floor10(row.annualTotal * janFactor);
+        const janFinal = row.annualTotal - janSave;
+        const isCurrent = (ageYears <= 2 && a === 1) || (ageYears >= 12 && a === 12) || (ageYears === a) || (ageYears === a + 1 && a >= 3 && a < 11 && ageYears % 2 === 0);
+        const lbl = a === 1 ? "1~2년차 (신차)" : a === 12 ? "12년차 이상 (최대)" : `${a}년차`;
+        return `<tr class="${isCurrent ? "hl-row" : ""}">
+          <td><strong>${lbl}</strong></td>
+          <td>${row.ageDiscPct}%</td>
+          <td>${fmt(row.annualTotal)}</td>
+          <td><strong>${fmt(janFinal)}</strong> (-${fmt(janSave)})</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function calcAcqTax() {
+      const priceWon = Math.max(0, Number(document.getElementById("carPrice").value) || 0) * 10000;
+      const cat = document.getElementById("acqCategory").value;
+      const multi = document.getElementById("multiChild").value;
+      const pType = document.getElementById("purchaseType").value;
+
+      let baseRate = 0.07;
+      let catDisc = 0;
+      let catRule = "일반 승용차 (감면 없음)";
+
+      if (cat === "compact") {
+        baseRate = 0.04;
+        catDisc = 750000;
+        catRule = "경차 취득세 감면 (최대 75만 원)";
+      } else if (cat === "ev") {
+        baseRate = 0.07;
+        catDisc = 1400000;
+        catRule = "전기·수소차 취득세 감면 (최대 140만 원)";
+      } else if (cat === "hybrid") {
+        baseRate = 0.07;
+        catDisc = 0;
+        catRule = "하이브리드 (감면 일몰 기준 0원 반영)";
+      } else if (cat === "van") {
+        baseRate = 0.05;
+        catDisc = 0;
+        catRule = "비영업 승합·화물 5%";
+      } else if (cat === "comm") {
+        baseRate = 0.04;
+        catDisc = 0;
+        catRule = "영업용 차량 4%";
+      }
+
+      const rawTax = floor10(priceWon * baseRate);
+      const effectiveCatDisc = Math.min(rawTax, catDisc);
+
+      let multiDisc = 0;
+      let multiRule = "";
+      if (multi === "child2") {
+        multiDisc = Math.min(floor10(rawTax * 0.5), 700000);
+        multiRule = "2자녀 다자녀 감면 (50%, 최대 70만 원)";
+      } else if (multi === "child3_6") {
+        multiDisc = Math.min(rawTax, 1400000);
+        multiRule = "3자녀 이상 6인승 이하 감면 (최대 140만 원)";
+      } else if (multi === "child3_7") {
+        multiDisc = rawTax;
+        multiRule = "3자녀 이상 7인승 이상 전액 면제";
+      }
+
+      // 중복 감면 불가 -> 더 큰 금액 1개 적용
+      let appliedDisc = effectiveCatDisc;
+      let appliedRule = effectiveCatDisc > 0 ? catRule : "감면 미적용";
+      if (multiDisc > effectiveCatDisc) {
+        appliedDisc = multiDisc;
+        appliedRule = multiRule;
+      }
+
+      const finalTax = Math.max(0, rawTax - appliedDisc);
+      const effRate = priceWon > 0 ? (finalTax / priceWon) * 100 : 0;
+
+      document.getElementById("resAcqFinal").textContent = fmt(finalTax);
+      document.getElementById("resAcqEffRate").textContent = `실효 취득세율 ${effRate.toFixed(2)}%`;
+      document.getElementById("resAcqRaw").textContent = fmt(rawTax);
+      document.getElementById("resAcqBaseRate").textContent = `기본 세율 ${(baseRate * 100).toFixed(0)}%`;
+      document.getElementById("resAcqDiscount").textContent = appliedDisc > 0 ? "-" + fmt(appliedDisc) : "0원";
+      document.getElementById("resAcqRule").textContent = appliedRule;
+      document.getElementById("resAcqTotalEst").textContent = fmt(finalTax + 50000);
+
+      let note = `차량 취득가액 ${fmt(priceWon)} (${pType === "new" ? "신차 공급가액" : "중고차 과세표준"}) 기준 산출 취득세 ${fmt(rawTax)}에서 ${appliedRule}(${fmt(appliedDisc)})이 반영되어 최종 예상 취득세는 ${fmt(finalTax)}입니다.`;
+      if (cat === "hybrid") {
+        note += " 하이브리드 취득세 감면은 일몰·연장 여부가 연도별 지방세특례제한법 개정에 따라 달라지므로 출고 지자체 공고를 최종 확인하세요.";
+      }
+      if (effectiveCatDisc > 0 && multiDisc > 0) {
+        note += " (친환경/경차 감면과 다자녀 감면은 중복 불가하여 더 유리한 1가지가 자동 선택되었습니다.)";
+      }
+      document.getElementById("acqGuideNote").textContent = note;
+    }
+
+    ["carType", "cc", "regYear", "prepay"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcCarTax);
+      document.getElementById(id).addEventListener("change", calcCarTax);
+    });
+    ["carPrice", "acqCategory", "multiChild", "purchaseType"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcAcqTax);
+      document.getElementById(id).addEventListener("change", calcAcqTax);
+    });
+
+    calcCarTax();
+    calcAcqTax();
+  </script>
+</body>
+</html>

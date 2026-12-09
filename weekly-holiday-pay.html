@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 주휴수당 · 알바 월급 계산기 (최저시급 10,320원 · 4대보험 vs 3.3% 비교)</title>
+  <meta name="description" content="2026년 최저시급 10,320원 기준 주 15시간 이상 주휴수당 발생 여부를 자동 판별하고 일급·주급·주휴수당·예상 월급과 4대보험 vs 3.3% 공제 후 실수령액을 즉시 비교합니다." />
+  <meta property="og:title" content="2026 주휴수당 · 알바 월급 계산기 (최저시급 10,320원)" />
+  <meta property="og:description" content="시급과 주 근무시간만 입력하면 주휴수당 발생 조건, 주급, 월급, 4대보험 및 3.3% 세후 실수령액을 한눈에 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/weekly-holiday-pay.html" />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/weekly-holiday-pay.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --green:#0f766e; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:10px 16px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.84rem; font-weight:700; padding:6px 12px; border-radius:999px; white-space:nowrap; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.45rem,4vw,2.1rem); letter-spacing:-0.4px; }
+    header p { margin:0 auto; max-width:740px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { border:1px solid #cbd5e1; background:#f8fafc; color:var(--navy); padding:8px 13px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
+    .preset-btn.active, .preset-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+    label { display:block; font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#fff; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.28rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    .metric .val.ok { color:var(--green); }
+    .metric .sub { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+    .verdict-box { margin-top:14px; padding:14px 16px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-weight:700; font-size:0.95rem; }
+    .verdict-box.warn { background:#fff7ed; border-color:#fed7aa; color:#9a3412; }
+    .table-wrap { overflow-x:auto; margin-top:14px; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; min-width:520px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f8fafc; color:var(--navy); }
+    tr.total-row td { background:#f0f6ff; font-weight:800; color:var(--navy); }
+    .faq-list { list-style:none; padding:0; margin:0; }
+    .faq-item { border-bottom:1px solid var(--border); padding:14px 0; }
+    .faq-item:last-child { border-bottom:none; padding-bottom:0; }
+    .faq-q { margin:0 0 6px; font-size:0.98rem; font-weight:800; color:var(--navy); }
+    .faq-a { margin:0; font-size:0.92rem; color:#334155; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+    .footer-links { margin-bottom:10px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .footer-links a { color:#475569; text-decoration:none; font-weight:700; }
+    .footer-links a:hover { color:var(--blue); text-decoration:underline; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 주휴수당 · 알바 월급 계산기",
+    "url": "https://lottolove5131-lang.github.io/winter-spec-guide/weekly-holiday-pay.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko",
+    "description": "2026년 최저시급 10,320원 기준 주 15시간 주휴수당 조건 판별, 일급·주급·월급 및 4대보험 vs 3.3% 실수령액 비교 계산기"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026년 최저시급과 주 40시간 기준 최저월급은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년 최저시급은 10,320원이며, 주 40시간(유급주휴 8시간 포함 월 209시간) 기준 최저월급은 세전 2,156,880원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주휴수당을 받을 수 있는 필수 조건은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1주일 소정근로시간이 15시간 이상이고, 근로계약서에 정해진 해당 주의 소정근로일을 개근한 경우 주휴수당이 발생합니다. 지각이나 조퇴는 결근이 아니므로 주휴수당이 지급됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주휴수당 계산 공식은 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "주 15시간 이상 40시간 미만 근무자는 (1주 소정근로시간 ÷ 40) × 8 × 시급으로 계산하며, 주 40시간 이상 근무자는 최대 8시간 × 시급이 주휴수당 상한으로 적용됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "알바 월급에서 4대보험과 3.3% 공제는 어떤 차이가 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "월 60시간(주 15시간) 이상 1개월 이상 근무하는 근로자는 원칙적으로 4대보험(약 9.4%) 가입 대상이며 실업급여·국민연금 혜택이 쌓입니다. 3.3%는 프리랜서 사업소득 원천징수로, 근로자성이 인정되는 아르바이트는 5월 종합소득세 신고 시 환급 가능 여부를 확인할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2026.html">2026 연봉 실수령액</a>
+    <a class="active" href="./weekly-holiday-pay.html">주휴수당·알바</a>
+    <a href="./car-tax-acquisition.html">자동차세·취득세</a>
+    <a href="./jeonse-wolse-calculator.html">전월세 비교</a>
+    <a href="./unemployment-benefit-calculator.html">실업급여</a>
+    <a href="./salary-severance.html">퇴직금 계산기</a>
+    <a href="./year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="./card-tax.html">카드 25% 공제</a>
+    <a href="./gas-cashback.html">도시가스 캐시백</a>
+    <a href="./travel-budget.html">해외여행 예산</a>
+  </nav>
+
+  <header>
+    <h1>2026 주휴수당 · 알바 월급 계산기</h1>
+    <p>2026년 최저시급(10,320원) 기준으로 주 15시간 이상 주휴수당 발생 조건을 자동 판별하고, 일급·주급·주휴수당과 4대보험 vs 3.3% 공제 후 실수령액을 한 번에 비교합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 2026 주휴수당 · 알바 급여 계산기</h2>
+      <div class="presets">
+        <button class="preset-btn active" type="button" onclick="setAlbaPreset(10320, 8, 5, 'yes', 'none', this)">풀타임 최저시급 (주 40시간)</button>
+        <button class="preset-btn" type="button" onclick="setAlbaPreset(10320, 5, 4, 'yes', 'none', this)">카페·매장 알바 (주 20시간)</button>
+        <button class="preset-btn" type="button" onclick="setAlbaPreset(11000, 8, 2, 'yes', 'none', this)">주말 알바 (시급 1.1만 · 주 16시간)</button>
+        <button class="preset-btn" type="button" onclick="setAlbaPreset(10320, 7, 2, 'yes', 'none', this)">초단시간 알바 (주 14시간 · 미발생)</button>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="hourlyWage">시급 (원 · 2026 최저 10,320원)</label>
+          <input id="hourlyWage" type="number" step="10" min="1000" max="100000" value="10320" />
+        </div>
+        <div>
+          <label for="dailyHours">1일 근무시간 (휴게시간 제외)</label>
+          <input id="dailyHours" type="number" step="0.5" min="1" max="12" value="8" />
+        </div>
+        <div>
+          <label for="workDays">주 근무일수 (일)</label>
+          <select id="workDays">
+            <option value="1">주 1일</option>
+            <option value="2">주 2일</option>
+            <option value="3">주 3일</option>
+            <option value="4">주 4일</option>
+            <option value="5" selected>주 5일</option>
+            <option value="6">주 6일</option>
+          </select>
+        </div>
+        <div>
+          <label for="fullAttend">해당 주 개근(만근) 여부</label>
+          <select id="fullAttend">
+            <option value="yes" selected>개근함 (결근 없음)</option>
+            <option value="no">결근 있음 (주휴수당 미발생)</option>
+          </select>
+        </div>
+        <div>
+          <label for="probation">수습기간 10% 감액 적용</label>
+          <select id="probation">
+            <option value="none" selected>미적용 (일반)</option>
+            <option value="apply">적용 (90% · 1년 이상 계약·단순노무 제외)</option>
+          </select>
+        </div>
+        <div>
+          <label for="taxMode">대표 실수령액 공제 기준</label>
+          <select id="taxMode">
+            <option value="ins4" selected>4대보험 가입 (약 9.40%)</option>
+            <option value="tax33">프리랜서 3.3% 공제</option>
+            <option value="none">공제 없음 (세전 100%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">예상 월 실수령액</div>
+          <div class="val hl" id="resNetMonthly">0원</div>
+          <div class="sub" id="resGrossMonthlySub">세전 월급 0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">주간 주휴수당</div>
+          <div class="val ok" id="resWeeklyHoliday">0원</div>
+          <div class="sub" id="resHolidayHours">주휴시간 0시간</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">예상 주급 (주휴 포함)</div>
+          <div class="val" id="resWeeklyPay">0원</div>
+          <div class="sub" id="resWeeklyBase">기본 주급 0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">1일 급여 (일급)</div>
+          <div class="val" id="resDailyPay">0원</div>
+          <div class="sub" id="resEffectiveWage">실질 시급 0원</div>
+        </div>
+      </div>
+
+      <div class="verdict-box" id="holidayVerdict">계산 중...</div>
+      <p class="disclaimer">※ 월 환산은 근로기준법 통상 기준인 월 평균 주수 4.345주(365일 ÷ 12개월 ÷ 7일)를 적용했습니다. 주 40시간·최저시급 10,320원 기준 월 소정근로시간은 209시간(세전 2,156,880원)입니다. 주 40시간을 초과하는 연장근로 수당(5인 이상 사업장 1.5배)은 별도 가산됩니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 공제 방식별 실수령액 비교표 (세전 vs 3.3% vs 4대보험)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>공제 유형</th>
+              <th>적용 공제율</th>
+              <th>월 예상 공제액</th>
+              <th>예상 월 실수령액</th>
+              <th>특징 및 유의사항</th>
+            </tr>
+          </thead>
+          <tbody id="dedCompareTable"></tbody>
+        </table>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="./net-salary-2026.html">2026 연봉 실수령액 · 월급표 계산하기 &rarr;</a>
+        <a class="cta secondary" href="./unemployment-benefit-calculator.html">2026 실업급여 수령액 계산기</a>
+        <a class="cta secondary" href="./salary-severance.html">알바·직장인 퇴직금 계산기</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 2026 주휴수당 · 알바 급여 자주 묻는 질문 (FAQ)</h2>
+      <ul class="faq-list">
+        <li class="faq-item">
+          <p class="faq-q">Q1. 주 15시간 미만 초단시간 알바는 주휴수당을 못 받나요?</p>
+          <p class="faq-a">네. 근로기준법상 4주간 평균 1주 소정근로시간이 15시간 미만인 초단시간 근로자는 주휴수당, 연차유급휴가, 퇴직금 적용 대상에서 제외됩니다. 다만 실제 근무시간이 주 15시간 이상으로 늘어난 주에는 계약과 달리 지급 대상이 될 수 있는지 확인해야 합니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q2. 지각이나 조퇴를 하면 그 주 주휴수당이 사라지나요?</p>
+          <p class="faq-a">아닙니다. 주휴수당의 개근 요건은 「소정근로일에 출근하여 근무한 것」을 뜻하므로, 지각·조퇴가 있더라도 결근하지 않았다면 주휴수당은 전액 지급되어야 합니다(근무하지 않은 시간분 급여만 공제 가능).</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q3. 아르바이트도 1년 이상 일하면 퇴직금을 받을 수 있나요?</p>
+          <p class="faq-a">네. 4주 평균 주 15시간 이상 근로하고 같은 사업장에서 계속근로기간이 1년 이상이라면 아르바이트·계약직 여부와 관계없이 법정 퇴직금 지급 대상에 해당합니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q4. 수습기간 10% 감액은 모든 알바에 적용되나요?</p>
+          <p class="faq-a">아닙니다. 근로계약 기간이 1년 이상이고 수습 시작일부터 3개월 이내인 경우에만 최저임금의 90% 적용이 가능하며, 택배·청소·주방보조·편의점 단순 판매 등 고용노동부 고시 단순노무종사자는 수습기간이라도 최저시급 100%를 지급해야 합니다.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="./index.html">홈</a>
+      <a href="./about.html">사이트 소개</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./picks/home/">겨울 살림 가이드</a>
+    </div>
+    <div>© 2026 Winter Spec Guide · 본 계산기는 2026년 최저임금 및 근로기준법 일반 기준의 참고 계산기이며, 개별 근로계약·임금 분쟁은 고용노동부(국번 없이 1350) 안내를 확인하세요.</div>
+  </footer>
+
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+    const MIN_WAGE_2026 = 10320;
+
+    function setAlbaPreset(wage, hours, days, attend, probation, btn) {
+      document.getElementById("hourlyWage").value = wage;
+      document.getElementById("dailyHours").value = hours;
+      document.getElementById("workDays").value = String(days);
+      document.getElementById("fullAttend").value = attend;
+      document.getElementById("probation").value = probation;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      calcAlba();
+    }
+
+    function calcAlba() {
+      const rawWage = Math.max(0, Number(document.getElementById("hourlyWage").value) || 0);
+      const dailyHours = Math.max(0, Number(document.getElementById("dailyHours").value) || 0);
+      const workDays = Math.max(1, Number(document.getElementById("workDays").value) || 1);
+      const fullAttend = document.getElementById("fullAttend").value === "yes";
+      const isProbation = document.getElementById("probation").value === "apply";
+      const taxMode = document.getElementById("taxMode").value;
+
+      const appliedWage = isProbation ? rawWage * 0.9 : rawWage;
+      const weeklyHours = dailyHours * workDays;
+      const eligible = weeklyHours >= 15 && fullAttend;
+      const holidayHours = eligible ? (Math.min(weeklyHours, 40) / 40) * 8 : 0;
+
+      const dailyPay = dailyHours * appliedWage;
+      const weeklyBase = weeklyHours * appliedWage;
+      const weeklyHoliday = holidayHours * appliedWage;
+      const weeklyTotal = weeklyBase + weeklyHoliday;
+
+      // 주 40시간 정확히 209시간 표준 정합성 유지, 그 외 4.345주 환산
+      const monthlyHours = (weeklyHours === 40 && eligible) ? 209 : (weeklyHours + holidayHours) * 4.345;
+      const monthlyGross = monthlyHours * appliedWage;
+
+      // 4대보험 근로자 부담률 (국민연금 4.5% + 건강 3.545% + 장기요양 0.4590775% + 고용 0.9% = 9.4040775%)
+      const ins4Rate = 0.045 + 0.03545 + (0.03545 * 0.1295) + 0.009;
+      const ins4Ded = monthlyGross * ins4Rate;
+      const tax33Ded = monthlyGross * 0.033;
+
+      let chosenDed = 0;
+      if (taxMode === "ins4") chosenDed = ins4Ded;
+      else if (taxMode === "tax33") chosenDed = tax33Ded;
+      const netMonthly = Math.max(0, monthlyGross - chosenDed);
+      const effectiveWage = weeklyHours > 0 ? weeklyTotal / weeklyHours : 0;
+
+      document.getElementById("resNetMonthly").textContent = fmt(netMonthly);
+      document.getElementById("resGrossMonthlySub").textContent = `세전 월급 ${fmt(monthlyGross)} (월 ${monthlyHours.toFixed(1)}h)`;
+      document.getElementById("resWeeklyHoliday").textContent = fmt(weeklyHoliday);
+      document.getElementById("resHolidayHours").textContent = eligible
+        ? `유급 주휴시간 ${holidayHours.toFixed(1)}시간/주`
+        : "주휴수당 미발생";
+      document.getElementById("resWeeklyPay").textContent = fmt(weeklyTotal);
+      document.getElementById("resWeeklyBase").textContent = `기본 주급 ${fmt(weeklyBase)} (주 ${weeklyHours.toFixed(1)}h)`;
+      document.getElementById("resDailyPay").textContent = fmt(dailyPay);
+      document.getElementById("resEffectiveWage").textContent = `주휴 포함 실질 시급 ${fmt(effectiveWage)}`;
+
+      const verdictEl = document.getElementById("holidayVerdict");
+      const wageWarning = rawWage < MIN_WAGE_2026 ? ` ⚠️ 입력 시급(${fmt(rawWage)})이 2026 최저시급(${fmt(MIN_WAGE_2026)}) 미만입니다.` : "";
+      if (eligible) {
+        verdictEl.className = "verdict-box";
+        verdictEl.textContent = `✅ 주 ${weeklyHours.toFixed(1)}시간 근무 + 개근 조건 충족: 매주 주휴시간 ${holidayHours.toFixed(1)}시간(${fmt(weeklyHoliday)})이 추가되어 실질 시급이 약 ${fmt(effectiveWage)}으로 상승합니다.${wageWarning}`;
+      } else if (!fullAttend) {
+        verdictEl.className = "verdict-box warn";
+        verdictEl.textContent = `⚠️ 결근이 발생한 주에는 법정 주휴수당이 발생하지 않습니다. 다음 주 소정근로일을 개근하면 주휴수당(${fmt((Math.min(weeklyHours, 40) / 5) * appliedWage)})을 다시 받을 수 있습니다.${wageWarning}`;
+      } else {
+        verdictEl.className = "verdict-box warn";
+        verdictEl.textContent = `⚠️ 주 소정근로시간이 ${weeklyHours.toFixed(1)}시간으로 주 15시간 미만 초단시간 근로에 해당해 법정 주휴수당이 발생하지 않습니다. 주 ${(15 - weeklyHours).toFixed(1)}시간 이상 늘어나면 주휴수당 대상이 됩니다.${wageWarning}`;
+      }
+
+      const compRows = [
+        [
+          "공제 없음 (세전 100%)",
+          "0.0%",
+          "0원",
+          fmt(monthlyGross),
+          "단기 일용·주 15시간 미만 초단시간 등 비공제 시 참고 기준"
+        ],
+        [
+          "프리랜서 3.3% 공제",
+          "3.3% (소득세 3% + 지방세 0.3%)",
+          fmt(tax33Ded),
+          fmt(monthlyGross - tax33Ded),
+          "사업소득 원천징수 기준 · 5월 종합소득세 신고로 환급 확인 가능"
+        ],
+        [
+          "4대보험 가입 공제",
+          `${(ins4Rate * 100).toFixed(2)}% (연금·건강·요양·고용)`,
+          fmt(ins4Ded),
+          fmt(monthlyGross - ins4Ded),
+          "월 60시간(주 15시간) 이상 근로자 원칙 · 실업급여 및 연금 가입 인정"
+        ]
+      ];
+      document.getElementById("dedCompareTable").innerHTML = compRows.map((r, i) => {
+        const active = (i === 0 && taxMode === "none") || (i === 1 && taxMode === "tax33") || (i === 2 && taxMode === "ins4");
+        return `<tr class="${active ? "total-row" : ""}">
+          <td><strong>${r[0]}</strong></td>
+          <td>${r[1]}</td>
+          <td>${r[2]}</td>
+          <td><strong>${r[3]}</strong></td>
+          <td>${r[4]}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    ["hourlyWage", "dailyHours", "workDays", "fullAttend", "probation", "taxMode"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcAlba);
+      document.getElementById(id).addEventListener("change", calcAlba);
+    });
+    calcAlba();
+  </script>
+</body>
+</html>
