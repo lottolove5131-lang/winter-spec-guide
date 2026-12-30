@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 연봉 실수령액 계산기 · 2026 대비 4대보험 인상 차액 &amp; 월급표</title>
+  <meta name="description" content="2027년 4대보험 요율(국민연금 5.0% 상한 659만 원·건강보험 3.595%·장기요양 13.90%·고용보험 0.9%)을 반영해 2027 연봉 실수령액과 2026년 대비 월 공제 변동액을 즉시 계산합니다." />
+  <meta property="og:title" content="2027 연봉 실수령액 계산기 · 2026 대비 월급 차액표" />
+  <meta property="og:description" content="2027년 국민연금·건강보험·장기요양 요율 인상 반영! 세전 연봉을 입력하면 2027 월 실수령액과 2026 대비 차액을 한눈에 확인합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/net-salary-2027.html" />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/net-salary-2027.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --green:#0f766e; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:10px 16px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.84rem; font-weight:700; padding:6px 12px; border-radius:999px; white-space:nowrap; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.45rem,4vw,2.1rem); letter-spacing:-0.4px; }
+    header p { margin:0 auto; max-width:760px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { border:1px solid #cbd5e1; background:#f8fafc; color:var(--navy); padding:8px 13px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
+    .preset-btn.active, .preset-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+    label { display:block; font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#fff; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.26rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    .metric .val.ok { color:var(--green); }
+    .metric .sub { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+    .table-wrap { overflow-x:auto; margin-top:14px; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; min-width:540px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; font-variant-numeric:tabular-nums; }
+    th { background:#f8fafc; color:var(--navy); }
+    tr.total-row td { background:#f0f6ff; font-weight:800; color:var(--navy); }
+    tr.hl-row td { background:#eff6ff; font-weight:800; color:#1d4ed8; }
+    .faq-list { list-style:none; padding:0; margin:0; }
+    .faq-item { border-bottom:1px solid var(--border); padding:14px 0; }
+    .faq-item:last-child { border-bottom:none; padding-bottom:0; }
+    .faq-q { margin:0 0 6px; font-size:0.98rem; font-weight:800; color:var(--navy); }
+    .faq-a { margin:0; font-size:0.92rem; color:#334155; }
+    .cshop-box { background:#fff7ed; border:1px solid #fed7aa; border-radius:14px; padding:18px 20px; margin-top:16px; }
+    .cshop-box h3 { margin:0 0 6px; color:#9a3412; font-size:1.05rem; }
+    .cshop-box p { margin:0 0 12px; font-size:0.9rem; color:#7c2d12; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .cta.warm { background:#c2410c; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+    .footer-links { margin-bottom:10px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .footer-links a { color:#475569; text-decoration:none; font-weight:700; }
+    .footer-links a:hover { color:var(--blue); text-decoration:underline; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 연봉 실수령액 계산기",
+    "url": "https://lottolove5131-lang.github.io/winter-spec-guide/net-salary-2027.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko",
+    "description": "2027년 4대보험 요율(국민연금 5.0% 상한 659만 원·건강보험 3.595%·장기요양 13.90%·고용보험 0.9%)과 2026 대비 공제 차액을 계산하는 연봉 실수령액 계산기"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 4대보험 근로자 부담 요율은 얼마로 바뀌나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 근로자 부담 기준 국민연금 5.0%(전체 10%, 상반기 기준소득월액 하한 41만 원·상한 659만 원), 건강보험 3.595%(전체 7.19%), 장기요양보험은 건강보험료의 13.90%(전체 보수월액 대비 0.9994%), 고용보험은 현행 0.9%(실업급여 1.0% 인상 시행령 개정 추진 중)입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년과 비교해 2027년 월 4대보험 공제액은 얼마나 달라지나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "과세 월급 300만 원~500만 원 직장인 기준으로 국민연금·건강보험·장기요양 요율 변동을 합산하면 월 공제액 변동 폭을 상단 시뮬레이터에서 즉시 확인할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a class="active" href="./net-salary-2027.html">2027 연봉 실수령액</a>
+    <a href="./net-salary-2026.html">2026 연봉표</a>
+    <a href="./weekly-holiday-pay.html">주휴수당·알바</a>
+    <a href="./car-tax-acquisition.html">자동차세·취득세</a>
+    <a href="./jeonse-wolse-calculator.html">전월세 비교</a>
+    <a href="./unemployment-benefit-calculator.html">실업급여</a>
+    <a href="./salary-severance.html">퇴직금 계산기</a>
+    <a href="./year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="./card-tax.html">카드 25% 공제</a>
+    <a href="./gas-cashback.html">도시가스 캐시백</a>
+  </nav>
+
+  <header>
+    <h1>2027 연봉 실수령액 계산기 · 2026 대비 차액표</h1>
+    <p>2027년 4대보험 요율(국민연금 5.0%·건강보험 3.595%·장기요양 13.90%·고용보험 0.9%)을 반영해 예상 월 실수령액과 2026년 대비 월 공제 변동액을 즉시 비교합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 2027 연봉 월 실수령액 &amp; 2026 대비 차액 시뮬레이터</h2>
+      <div class="presets">
+        <button class="preset-btn" type="button" onclick="setSalPreset(3600, 20, 1, 0, this)">연봉 3,600만 (월 300만)</button>
+        <button class="preset-btn active" type="button" onclick="setSalPreset(5000, 20, 1, 0, this)">연봉 5,000만 (1인)</button>
+        <button class="preset-btn" type="button" onclick="setSalPreset(6000, 20, 1, 0, this)">연봉 6,000만 (월 500만)</button>
+        <button class="preset-btn" type="button" onclick="setSalPreset(8000, 20, 2, 1, this)">연봉 8,000만 (2인·자녀1)</button>
+        <button class="preset-btn" type="button" onclick="setSalPreset(10000, 20, 3, 2, this)">연봉 1억 (3인·자녀2)</button>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="annualSal">세전 연봉 (만 원)</label>
+          <input id="annualSal" type="number" step="100" min="1200" max="50000" value="5000" />
+        </div>
+        <div>
+          <label for="severanceMode">퇴직금 포함 여부</label>
+          <select id="severanceMode">
+            <option value="exclude" selected>퇴직금 별도 (연봉 ÷ 12)</option>
+            <option value="include">퇴직금 포함 (연봉 ÷ 13)</option>
+          </select>
+        </div>
+        <div>
+          <label for="nonTax">월 비과세액 (식대 등, 만 원)</label>
+          <input id="nonTax" type="number" step="5" min="0" max="100" value="20" />
+        </div>
+        <div>
+          <label for="dependents">부양가족 수 (본인 포함)</label>
+          <select id="dependents">
+            <option value="1" selected>1명 (본인)</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명 이상</option>
+          </select>
+        </div>
+        <div>
+          <label for="children">8~20세 이하 자녀 수</label>
+          <select id="children">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+          </select>
+        </div>
+        <div>
+          <label for="empMode">고용보험 요율 (근로자)</label>
+          <select id="empMode">
+            <option value="0.009" selected>0.9% (현행 기준)</option>
+            <option value="0.010">1.0% (인상 시행령 확정 시 시뮬레이션)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">2027 예상 월 실수령액</div>
+          <div class="val hl" id="resNetMonth">0원</div>
+          <div class="sub" id="resNetYear">연 실수령 약 0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">2026 대비 월 4대보험 변동</div>
+          <div class="val" id="resInsDelta">+0원</div>
+          <div class="sub" id="resYearDelta">연간 약 +0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">월 총 공제액 (4대보험+세금)</div>
+          <div class="val" id="resTotalDed">0원</div>
+          <div class="sub" id="resInsTaxSplit">4대보험 0원 · 세금 0원</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">실효 공제율</div>
+          <div class="val ok" id="resDedRate">0.0%</div>
+          <div class="sub" id="resTaxableMonth">과세 월급 0원</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>공제 항목</th>
+              <th>2027 적용 기준 (근로자 부담)</th>
+              <th>월 예상 공제액</th>
+              <th>2026 대비 월 증감</th>
+            </tr>
+          </thead>
+          <tbody id="dedBreakdown"></tbody>
+        </table>
+      </div>
+      <p class="disclaimer">※ 2027년 근로자 부담 기준 국민연금 5.0%(상반기 하한 41만~상한 659만 원), 건강보험 3.595%(전체 7.19%), 장기요양보험 13.90%(건보료 기준), 고용보험 현행 0.9%(1.0% 인상 추진 시나리오 선택 가능) 및 국세청 간이세액 근사 산식을 적용한 참고 추정치입니다. 본 페이지의 예시 수치는 일반적인 정보 제공 목적의 가상 시뮬레이션입니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 2027 연봉별 실수령액 &amp; 2026 대비 변동 요약표</h2>
+      <p style="font-size:0.9rem;color:#475569;margin:0 0 8px;">현재 설정(<strong id="summaryCond">비과세 20만 원 · 부양가족 1명 · 자녀 0명 · 퇴직금 별도</strong>) 기준으로 연봉 구간별 2027 월 실수령액과 2026 대비 4대보험 변동액을 비교합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>세전 연봉</th>
+              <th>월 세전 급여</th>
+              <th>2027 4대보험</th>
+              <th>2026 대비 보험 증감</th>
+              <th>소득세+지방세</th>
+              <th>2027 예상 월 실수령액</th>
+            </tr>
+          </thead>
+          <tbody id="salarySummaryTable"></tbody>
+        </table>
+      </div>
+
+      <div class="cshop-box">
+        <h3>❄️ 2027 생활비 방어 — 겨울 난방·자취 실속템 큐레이션</h3>
+        <p>4대보험 변동으로 고정 지출을 점검하는 시기에는 겨울철 전기세·생활비 절감 아이템을 함께 점검하는 것이 좋습니다. 스펙·리뷰 기준으로 엄선한 가습기·탄소매트·센서휴지통·신발건조기 컬렉션을 확인해 보세요.</p>
+        <div class="cta-row">
+          <a class="cta warm" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener noreferrer">네이버 크리에이터샵 겨울 실속템 보기 &rarr;</a>
+          <a class="cta" href="./index.html">겨울가전 전기세 계산기</a>
+          <a class="cta secondary" href="./year-end-tax.html">연말정산 월세·고향사랑 환급</a>
+        </div>
+        <p class="disclaimer">※ 위 크리에이터샵 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 2027년 4대보험·실수령액 자주 묻는 질문 (FAQ)</h2>
+      <ul class="faq-list">
+        <li class="faq-item">
+          <p class="faq-q">Q1. 2027년 국민연금 요율과 상한액은 어떻게 바뀌나요?</p>
+          <p class="faq-a">2027년 국민연금 보험료율은 전체 10.0%(근로자 5.0%, 사업주 5.0%)가 적용되며, 상반기 기준소득월액 하한은 41만 원·상한은 659만 원입니다. 과세 월급이 659만 원을 초과하더라도 근로자 월 부담 상한은 329,500원으로 고정됩니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q2. 고용보험은 0.9%와 1.0% 중 어떤 것을 선택해야 하나요?</p>
+          <p class="faq-a">현행 근로자 부담 실업급여 보험료율은 0.9%이며, 1.0% 인상은 시행령 개정 추진 단계입니다. 기본값은 0.9%로 계산되며, 상단 선택창에서 1.0%를 고르면 인상 확정 시 월 추가 공제액(과세 월급 300만 원 기준 +3,000원, 500만 원 기준 +5,000원)을 미리 확인할 수 있습니다.</p>
+        </li>
+        <li class="faq-item">
+          <p class="faq-q">Q3. 비과세 식대 월 20만 원은 실수령액에 얼마나 영향이 있나요?</p>
+          <p class="faq-a">비과세 식대 월 20만 원은 4대보험과 근로소득세 산정 기준에서 제외되므로, 급여 명세서에 별도 비과세 항목으로 지급받는 경우 매달 공제액이 줄어들어 실수령액이 늘어납니다.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="./index.html">홈</a>
+      <a href="./net-salary-2026.html">2026 연봉표</a>
+      <a href="./about.html">사이트 소개</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">이용약관</a>
+    </div>
+    <div>© 2027 Winter Spec Guide · 본 계산기는 일반 급여·세법 정보 제공용 참고 추정치이며, 실제 급여 정산은 회사 급여명세서 및 국세청 홈택스 기준을 따릅니다.</div>
+  </footer>
+
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+    const fmtDelta = (n) => {
+      const r = Math.round(n);
+      if (r === 0) return "0원";
+      return (r > 0 ? "+" : "-") + Math.abs(r).toLocaleString("ko-KR") + "원";
+    };
+    const floor10 = (n) => Math.floor(Math.max(0, n) / 10) * 10;
+
+    function computeSalary(year, annualMan, sevMode, nonTaxMan, deps, children, empRate2027) {
+      const annualWon = Math.max(0, annualMan) * 10000;
+      const divisor = sevMode === "include" ? 13 : 12;
+      const gross = annualWon / divisor;
+      const nonTax = Math.max(0, nonTaxMan) * 10000;
+      const taxable = Math.max(0, gross - nonTax);
+
+      let pension = 0, health = 0, ltc = 0, emp = 0;
+      if (year === 2027) {
+        const pensionBase = taxable > 0 ? Math.min(Math.max(taxable, 410000), 6590000) : 0;
+        pension = floor10(pensionBase * 0.050);
+        health = floor10(taxable * 0.03595);
+        ltc = floor10(health * 0.1390);
+        emp = floor10(taxable * empRate2027);
+      } else {
+        const pensionBase = taxable > 0 ? Math.min(Math.max(taxable, 400000), 6370000) : 0;
+        pension = floor10(pensionBase * 0.045);
+        health = floor10(taxable * 0.03545);
+        ltc = floor10(health * 0.1295);
+        emp = floor10(taxable * 0.009);
+      }
+      const insuranceTotal = pension + health + ltc + emp;
+
+      const annualTaxable = taxable * 12;
+      let eid = 0;
+      if (annualTaxable <= 5000000) eid = annualTaxable * 0.7;
+      else if (annualTaxable <= 15000000) eid = 3500000 + (annualTaxable - 5000000) * 0.4;
+      else if (annualTaxable <= 45000000) eid = 7500000 + (annualTaxable - 15000000) * 0.15;
+      else if (annualTaxable <= 100000000) eid = 12000000 + (annualTaxable - 45000000) * 0.05;
+      else eid = Math.min(20000000, 14750000 + (annualTaxable - 100000000) * 0.02);
+
+      const earnedIncome = Math.max(0, annualTaxable - eid);
+      const personalDed = deps * 1500000;
+      const pensionAnnual = pension * 12;
+
+      let specialDed = 0;
+      if (annualTaxable <= 30000000) {
+        specialDed = deps === 1 ? 3100000 + annualTaxable * 0.04 : (deps === 2 ? 3600000 + annualTaxable * 0.04 : 5000000 + annualTaxable * 0.07);
+      } else if (annualTaxable <= 45000000) {
+        specialDed = deps === 1 ? 3100000 + annualTaxable * 0.04 - (annualTaxable - 30000000) * 0.05 : (deps === 2 ? 3600000 + annualTaxable * 0.04 - (annualTaxable - 30000000) * 0.05 : 5000000 + annualTaxable * 0.07 - (annualTaxable - 30000000) * 0.05);
+      } else if (annualTaxable <= 70000000) {
+        specialDed = deps === 1 ? 3100000 + annualTaxable * 0.015 : (deps === 2 ? 3600000 + annualTaxable * 0.02 : 5000000 + annualTaxable * 0.05);
+      } else if (annualTaxable <= 120000000) {
+        specialDed = deps === 1 ? 3100000 + annualTaxable * 0.005 : (deps === 2 ? 3600000 + annualTaxable * 0.01 : 5000000 + annualTaxable * 0.03);
+      } else {
+        specialDed = deps === 1 ? 3100000 : (deps === 2 ? 3600000 : 5000000);
+      }
+      if (deps >= 3 && annualTaxable > 40000000) {
+        specialDed += (annualTaxable - 40000000) * 0.04;
+      }
+
+      const taxBase = Math.max(0, earnedIncome - personalDed - pensionAnnual - specialDed);
+      const brackets = [
+        [14000000, 0.06], [50000000, 0.15], [88000000, 0.24], [150000000, 0.35],
+        [300000000, 0.38], [500000000, 0.40], [1000000000, 0.42], [Infinity, 0.45]
+      ];
+      let calcTax = 0, prev = 0;
+      for (const [cap, rate] of brackets) {
+        if (taxBase <= prev) break;
+        calcTax += (Math.min(taxBase, cap) - prev) * rate;
+        prev = cap;
+      }
+
+      let taxCredit = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.30;
+      let creditCap = 740000;
+      if (annualTaxable <= 33000000) creditCap = 740000;
+      else if (annualTaxable <= 70000000) creditCap = Math.max(660000, 740000 - (annualTaxable - 33000000) * 0.008);
+      else if (annualTaxable <= 120000000) creditCap = Math.max(500000, 660000 - (annualTaxable - 70000000) * 0.5);
+      else creditCap = Math.max(200000, 500000 - (annualTaxable - 120000000) * 0.5);
+      taxCredit = Math.min(taxCredit, creditCap);
+
+      let childCreditAnnual = 0;
+      if (children === 1) childCreditAnnual = 250000;
+      else if (children === 2) childCreditAnnual = 550000;
+      else if (children >= 3) childCreditAnnual = 550000 + (children - 2) * 400000;
+
+      const annualIncTax = Math.max(0, calcTax - taxCredit - childCreditAnnual);
+      const incTax = floor10(annualIncTax / 12);
+      const locTax = floor10(incTax * 0.1);
+      const taxTotal = incTax + locTax;
+      const totalDed = insuranceTotal + taxTotal;
+      const netMonth = Math.max(0, gross - totalDed);
+      const dedRate = gross > 0 ? (totalDed / gross) * 100 : 0;
+
+      return { gross, taxable, pension, health, ltc, emp, insuranceTotal, incTax, locTax, taxTotal, totalDed, netMonth, dedRate };
+    }
+
+    function setSalPreset(annual, nonTax, deps, children, btn) {
+      document.getElementById("annualSal").value = annual;
+      document.getElementById("nonTax").value = nonTax;
+      document.getElementById("dependents").value = String(deps);
+      document.getElementById("children").value = String(children);
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      updateAll();
+    }
+
+    function updateAll() {
+      const annualMan = Math.max(0, Number(document.getElementById("annualSal").value) || 0);
+      const sevMode = document.getElementById("severanceMode").value;
+      const nonTaxMan = Math.max(0, Number(document.getElementById("nonTax").value) || 0);
+      let deps = Number(document.getElementById("dependents").value) || 1;
+      const children = Number(document.getElementById("children").value) || 0;
+      const empRate = Number(document.getElementById("empMode").value) || 0.009;
+
+      if (deps < 1 + children) {
+        deps = Math.min(6, 1 + children);
+        document.getElementById("dependents").value = String(deps);
+      }
+
+      const r27 = computeSalary(2027, annualMan, sevMode, nonTaxMan, deps, children, empRate);
+      const r26 = computeSalary(2026, annualMan, sevMode, nonTaxMan, deps, children, 0.009);
+      const insDelta = r27.insuranceTotal - r26.insuranceTotal;
+
+      document.getElementById("resNetMonth").textContent = fmt(r27.netMonth);
+      document.getElementById("resNetYear").textContent = `연 실수령 약 ${fmt(r27.netMonth * 12)}`;
+      document.getElementById("resInsDelta").textContent = fmtDelta(insDelta);
+      document.getElementById("resYearDelta").textContent = `연간 약 ${fmtDelta(insDelta * 12)}`;
+      document.getElementById("resTotalDed").textContent = fmt(r27.totalDed);
+      document.getElementById("resInsTaxSplit").textContent = `4대보험 ${fmt(r27.insuranceTotal)} · 세금 ${fmt(r27.taxTotal)}`;
+      document.getElementById("resDedRate").textContent = r27.dedRate.toFixed(1) + "%";
+      document.getElementById("resTaxableMonth").textContent = `과세 월급 ${fmt(r27.taxable)}`;
+
+      const empPctLabel = (empRate * 100).toFixed(1) + "%";
+      const rows = [
+        ["국민연금", "과세월급 × 5.0% (하한 41만~상한 659만 원)", fmt(r27.pension), fmtDelta(r27.pension - r26.pension)],
+        ["건강보험", "과세월급 × 3.595% (전체 7.19%)", fmt(r27.health), fmtDelta(r27.health - r26.health)],
+        ["장기요양보험", "건강보험료 × 13.90%", fmt(r27.ltc), fmtDelta(r27.ltc - r26.ltc)],
+        ["고용보험", `과세월급 × ${empPctLabel}`, fmt(r27.emp), fmtDelta(r27.emp - r26.emp)],
+        ["근로소득세", `간이세액 근사 (부양 ${deps}명 · 자녀 ${children}명)`, fmt(r27.incTax), fmtDelta(r27.incTax - r26.incTax)],
+        ["지방소득세", "근로소득세 × 10%", fmt(r27.locTax), fmtDelta(r27.locTax - r26.locTax)],
+        ["공제액 합계", "4대보험 + 소득세·지방소득세", fmt(r27.totalDed), fmtDelta(r27.totalDed - r26.totalDed)],
+        ["2027 예상 실수령액", "월 세전 급여 − 공제액 합계", fmt(r27.netMonth), fmtDelta(r27.netMonth - r26.netMonth)]
+      ];
+      document.getElementById("dedBreakdown").innerHTML = rows.map((row, idx) =>
+        `<tr class="${idx >= 6 ? "total-row" : ""}"><td><strong>${row[0]}</strong></td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td></tr>`
+      ).join("");
+
+      const sevLabel = sevMode === "include" ? "퇴직금 포함(÷13)" : "퇴직금 별도(÷12)";
+      document.getElementById("summaryCond").textContent = `비과세 ${nonTaxMan}만 원 · 부양가족 ${deps}명 · 자녀 ${children}명 · ${sevLabel} · 고용보험 ${empPctLabel}`;
+
+      const tiers = [2400, 3000, 3600, 4000, 4500, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 15000];
+      let closestTier = tiers[0], minDiff = Infinity;
+      tiers.forEach(t => { const d = Math.abs(t - annualMan); if (d < minDiff) { minDiff = d; closestTier = t; } });
+
+      document.getElementById("salarySummaryTable").innerHTML = tiers.map(t => {
+        const a27 = computeSalary(2027, t, sevMode, nonTaxMan, deps, children, empRate);
+        const a26 = computeSalary(2026, t, sevMode, nonTaxMan, deps, children, 0.009);
+        const label = t >= 10000 ? (t % 10000 === 0 ? `${t / 10000}억 원` : `${(t / 10000).toFixed(1)}억 원`) : `${t.toLocaleString("ko-KR")}만 원`;
+        return `<tr class="${t === closestTier ? "hl-row" : ""}">
+          <td><strong>${label}</strong></td>
+          <td>${fmt(a27.gross)}</td>
+          <td>${fmt(a27.insuranceTotal)}</td>
+          <td>${fmtDelta(a27.insuranceTotal - a26.insuranceTotal)}</td>
+          <td>${fmt(a27.taxTotal)}</td>
+          <td><strong>${fmt(a27.netMonth)}</strong></td>
+        </tr>`;
+      }).join("");
+    }
+
+    ["annualSal", "severanceMode", "nonTax", "dependents", "children", "empMode"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateAll);
+      document.getElementById(id).addEventListener("change", updateAll);
+    });
+    updateAll();
+  </script>
+</body>
+</html>
