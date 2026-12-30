@@ -50,6 +50,7 @@
   </div>
   <nav class="topnav">
     <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2027.html">2027 연봉 실수령액</a>
     <a href="./net-salary-2026.html">2026 연봉 실수령액</a>
     <a href="./weekly-holiday-pay.html">주휴수당·알바</a>
     <a href="./car-tax-acquisition.html">자동차세·취득세</a>
@@ -104,7 +105,7 @@
           <div class="val" id="gTotal">-</div>
         </div>
       </div>
-      <p class="disclaimer">* KOGAS 도시가스 절약 캐시백 공식 지급 기준: 전년 동절기 대비 3% 이상~10% 미만 50원/㎥, 10% 이상~20% 미만 100원/㎥, 20% 이상~30% 이하 200원/㎥ 지급(30% 초과 절감분은 최대 30%까지만 인정). 체감 혜택은 ㎥당 약 900원 내외 주택용 난방 단가를 단순 참고 합산한 추정치입니다.</p>
+      <p class="disclaimer">* KOGAS 2026~2027 동절기(신청 ~2027.3.31 · 절감기간 2026.12~2027.3) 공식 지급 기준: 전년 동절기 대비 3% 이상~10% 미만 50원/㎥, 10% 이상~20% 미만 100원/㎥, 20% 이상~30% 이하 200원/㎥ 지급(최대 30% 한도 · 10원 미만 절사 · 동절기 평균 기온에 따른 온도 보정계수 반영 가능). 체감 혜택은 ㎥당 약 900원 내외 주택용 난방 단가를 단순 참고 합산한 추정치입니다.</p>
     </section>
 
     <section class="card">
@@ -120,11 +121,11 @@
         </tbody>
       </table>
       <div class="cta-row">
-        <a class="cta" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">네이버 겨울 방한·절전 가전 큐레이션 샵 보기</a>
-        <a class="cta secondary" href="https://link.coupang.com/a/jjsKrKGy3U" target="_blank" rel="noopener sponsored">쿠팡 절전 탄소매트 구성 확인하기</a>
+        <a class="cta" href="https://mkt.shopping.naver.com/link/6939a9b3556d3d6897f9f5d7" target="_blank" rel="noopener sponsored">네이버 겨울 방한·탄소매트·절전가전 큐레이션 샵 (34종)</a>
         <a class="cta secondary" href="./index.html">겨울가전 한전 누진제 전기세 계산기 바로가기</a>
+        <a class="cta secondary" href="./car-tax-acquisition.html">2027 1월 자동차세 연납 계산기</a>
       </div>
-      <p class="disclaimer">※ 본 포스팅은 쿠팡 파트너스 활동의 일환으로, 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclaimer">※ 본 페이지는 네이버 브랜드커넥트(쇼핑 커넥트) 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</p>
     </section>
   </main>
 
@@ -136,7 +137,7 @@
       <a href="./terms.html" style="color:#475569;text-decoration:none;font-weight:700;">이용약관</a>
       <a href="./picks/home/" style="color:#475569;text-decoration:none;font-weight:700;">겨울 살림 가이드</a>
     </div>
-    <div>© 2026 Winter Spec Guide · 본 계산기는 일반 정보 제공용 시뮬레이터이며, 공식 신청은 KOGAS 도시가스 절약 캐시백 홈페이지(k-gascashback.or.kr)에서 진행합니다.</div>
+    <div>© 2027 Winter Spec Guide · 본 계산기는 일반 정보 제공용 시뮬레이터이며, 공식 신청은 KOGAS 도시가스 절약 캐시백 홈페이지(k-gascashback.or.kr)에서 진행합니다.</div>
   </footer>
 
   <script>
@@ -157,7 +158,7 @@
       if (pct >= 20) unit = 200;
       else if (pct >= 10) unit = 100;
       else if (pct >= 3) unit = 50;
-      const cash = Math.round(cappedSaved * unit);
+      const cash = Math.floor((cappedSaved * unit) / 10) * 10;
       const billSave = Math.round(saved * 900);
       document.getElementById('gSaved').textContent = saved.toFixed(0) + '㎥ (' + pct.toFixed(1) + '%)';
       document.getElementById('gRate').textContent = unit > 0 ? unit + '원 / ㎥' : '3% 미만 (미대상)';
