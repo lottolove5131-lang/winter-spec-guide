@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 실업급여(구직급여) 예상 수령액 · 수급기간 계산기 (상한액 68,100원·하한액 66,048원)</title>
-  <meta name="description" content="2026년 최저시급 10,320원 기준 실업급여 1일 상한액(68,100원)·하한액(66,048원)과 연령·고용보험 가입기간별 소정급여일수(120~270일), 월 예상 수령액·총 예상 수령액을 3초 만에 계산합니다." />
-  <meta property="og:title" content="2026 실업급여(구직급여) 예상 수령액 · 수급기간 계산기" />
-  <meta property="og:description" content="2026년 개정 상·하한액과 연령·가입기간별 소정급여일수 120~270일을 반영해 실업급여 예상 총액을 바로 계산해 보세요." />
+  <title>2027 실업급여(구직급여) 예상 수령액 · 수급기간 계산기 (하한액 68,480원·상한액 연동)</title>
+  <meta name="description" content="2027년 최저시급 10,700원 기준 실업급여 1일 하한액(68,480원·월 2,054,400원)·상한액 연동 기준과 연령·고용보험 가입기간별 소정급여일수(120~270일) 총 예상 수령액을 3초 만에 계산합니다." />
+  <meta property="og:title" content="2027 실업급여(구직급여) 예상 수령액 · 수급기간 계산기" />
+  <meta property="og:description" content="2027년 개정 하한액 68,480원 및 연령·가입기간별 소정급여일수 120~270일을 반영해 실업급여 예상 총액을 바로 계산해 보세요." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/unemployment-benefit-calculator.html" />
   <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/unemployment-benefit-calculator.html" />
@@ -69,6 +69,7 @@
   </div>
   <nav class="topnav">
     <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2027.html">2027 연봉 실수령액</a>
     <a href="./net-salary-2026.html">2026 연봉 실수령액</a>
     <a href="./weekly-holiday-pay.html">주휴수당·알바</a>
     <a href="./car-tax-acquisition.html">자동차세·취득세</a>
@@ -81,13 +82,13 @@
     <a href="./travel-budget.html">해외여행 예산</a>
   </nav>
   <header>
-    <h1>2026 실업급여(구직급여) 예상 수령액 · 수급기간 계산기</h1>
-    <p>2026년 최저시급(10,320원) 기준 구직급여 상한액(68,100원)·하한액(66,048원)과 연령·고용보험 가입기간별 소정급여일수(120~270일)를 즉시 계산합니다.</p>
+    <h1>2027 실업급여(구직급여) 예상 수령액 · 수급기간 계산기</h1>
+    <p>2027년 최저시급(10,700원) 기준 구직급여 1일 하한액(68,480원 · 월 2,054,400원)·상한액 연동 기준(약 70,568원)과 연령·가입기간별 소정급여일수(120~270일)를 즉시 계산합니다.</p>
   </header>
 
   <main>
     <section class="card">
-      <h2>1. 2026 실업급여 예상 수령액 시뮬레이터</h2>
+      <h2>1. 2027 실업급여 예상 수령액 시뮬레이터</h2>
       <div class="presets">
         <button class="preset-btn active" type="button" onclick="setUbPreset('under50', '3to5', 350, 8, this)">50세 미만 · 3~5년 · 월 350만</button>
         <button class="preset-btn" type="button" onclick="setUbPreset('under50', '1to3', 240, 8, this)">50세 미만 · 1~3년 · 월 240만</button>
@@ -152,11 +153,11 @@
       </div>
 
       <div class="info-pill" id="payoutPlan">계산 중...</div>
-      <p class="disclaimer">※ 2026년 기준 1일 상한액 68,100원, 1일 하한액은 최저시급(10,320원)의 80% × 1일 소정근로시간(8시간 기준 66,048원)입니다. 퇴직 전 3개월 평균임금 산정 시 실제 역일수(89~92일)와 상여금·연차수당 포함 여부에 따라 고용24 최종 산정액과 소폭 차이가 날 수 있습니다.</p>
+      <p class="disclaimer">※ 2027년 1월 1일 이후 이직자 기준 1일 하한액은 최저시급(10,700원)의 80% × 1일 소정근로시간(8시간 기준 68,480원 · 30일 2,054,400원), 1일 상한액은 하한액 역전 해소 시행령 연동 기준(하한액의 103% 수준, 일 약 70,568원 추정)을 적용했습니다. 2026년 12월 31일 이전 이직자는 종전 하한 66,048원·상한 68,100원이 적용되며 최종 원 단위 산정은 고용24 공식 기준을 따릅니다.</p>
     </section>
 
     <section class="card">
-      <h2>2. 2026 연령·가입기간별 소정급여일수 및 예상 총액 표</h2>
+      <h2>2. 2027 연령·가입기간별 소정급여일수 및 예상 총액 표</h2>
       <p style="font-size:0.9rem;color:#475569;margin:0 0 8px;">현재 입력하신 1일 구직급여액(<strong id="tableDailyLbl">68,100원</strong>) 기준으로 모든 구간의 총 예상 수령액을 함께 비교합니다. 파란색 칸이 현재 선택하신 조건입니다.</p>
       <table>
         <thead>
@@ -179,9 +180,9 @@
         <li><strong>지급 방식 (1차 8일 → 이후 28일 단위):</strong> 수급자격 신청 후 7일간의 대기기간이 지나고, 1차 실업인정일에 8일분이 먼저 지급되며 이후 4주(28일)마다 재취업 활동을 인정받아 입금됩니다.</li>
       </ul>
       <div class="cta-row">
-        <a class="cta" href="./salary-severance.html">퇴직금 · 퇴직소득세 실수령액 바로 계산하기 &rarr;</a>
-        <a class="cta secondary" href="./jeonse-wolse-calculator.html">전월세 전환율 · 대출이자 비교 계산기</a>
-        <a class="cta secondary" href="./index.html">2026 겨울가전 전기세 계산기</a>
+        <a class="cta" href="./net-salary-2027.html">2027 연봉 실수령액 · 4대보험 차액 계산기 &rarr;</a>
+        <a class="cta secondary" href="./weekly-holiday-pay.html">2027 최저시급 주휴수당 계산기</a>
+        <a class="cta secondary" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">겨울 자취·살림 실속템 크리에이터샵 (34종)</a>
       </div>
     </section>
   </main>
@@ -199,8 +200,8 @@
 
   <script>
     const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
-    const MIN_WAGE_2026 = 10320;
-    const CAP_DAILY = 68100;
+    const MIN_WAGE_2027 = 10700;
+    const CAP_DAILY = 70568; // 2027 하한(68,480원) 역전 해소 시행령 103% 연동 추정치
 
     const TENURE_ROWS = [
       { key: "lt1", label: "1년 미만", under50: 120, over50: 120 },
@@ -226,7 +227,7 @@
       const avgMonthlyWon = Math.max(0, Number(document.getElementById("avgMonthlyPay").value) || 0) * 10000;
       const hours = Math.max(4, Math.min(8, Number(document.getElementById("dailyHours").value) || 8));
 
-      const floorDaily = Math.round(MIN_WAGE_2026 * 0.8 * hours);
+      const floorDaily = Math.round(MIN_WAGE_2027 * 0.8 * hours);
       const avgDailyWage = (avgMonthlyWon * 3) / 91; // 3개월 평균 91일 기준 추정
       const raw60 = Math.round(avgDailyWage * 0.6);
 
@@ -234,10 +235,10 @@
       let ruleNote = "평균임금 60% 적용";
       if (raw60 >= CAP_DAILY) {
         dailyBenefit = CAP_DAILY;
-        ruleNote = `2026 상한액(${fmt(CAP_DAILY)}) 적용`;
+        ruleNote = `2027 상한액(약 ${fmt(CAP_DAILY)}) 적용`;
       } else if (raw60 <= floorDaily) {
         dailyBenefit = floorDaily;
-        ruleNote = `2026 하한액(${fmt(floorDaily)}) 적용`;
+        ruleNote = `2027 하한액(${fmt(floorDaily)}) 적용`;
       }
 
       const row = TENURE_ROWS.find(r => r.key === tenureKey) || TENURE_ROWS[2];

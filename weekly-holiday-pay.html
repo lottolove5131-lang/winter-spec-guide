@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 주휴수당 · 알바 월급 계산기 (최저시급 10,320원 · 4대보험 vs 3.3% 비교)</title>
-  <meta name="description" content="2026년 최저시급 10,320원 기준 주 15시간 이상 주휴수당 발생 여부를 자동 판별하고 일급·주급·주휴수당·예상 월급과 4대보험 vs 3.3% 공제 후 실수령액을 즉시 비교합니다." />
-  <meta property="og:title" content="2026 주휴수당 · 알바 월급 계산기 (최저시급 10,320원)" />
+  <title>2027 주휴수당 · 알바 월급 계산기 (최저시급 10,700원 · 4대보험 vs 3.3% 비교)</title>
+  <meta name="description" content="2027년 최저시급 10,700원(월 2,236,300원) 기준 주 15시간 이상 주휴수당 발생 여부를 자동 판별하고 일급·주급·주휴수당·예상 월급과 2027 4대보험 vs 3.3% 공제 후 실수령액을 즉시 비교합니다." />
+  <meta property="og:title" content="2027 주휴수당 · 알바 월급 계산기 (최저시급 10,700원)" />
   <meta property="og:description" content="시급과 주 근무시간만 입력하면 주휴수당 발생 조건, 주급, 월급, 4대보험 및 3.3% 세후 실수령액을 한눈에 계산합니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/weekly-holiday-pay.html" />
@@ -113,6 +113,7 @@
 <body>
   <nav class="topnav">
     <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2027.html">2027 연봉 실수령액</a>
     <a href="./net-salary-2026.html">2026 연봉 실수령액</a>
     <a class="active" href="./weekly-holiday-pay.html">주휴수당·알바</a>
     <a href="./car-tax-acquisition.html">자동차세·취득세</a>
@@ -126,24 +127,24 @@
   </nav>
 
   <header>
-    <h1>2026 주휴수당 · 알바 월급 계산기</h1>
-    <p>2026년 최저시급(10,320원) 기준으로 주 15시간 이상 주휴수당 발생 조건을 자동 판별하고, 일급·주급·주휴수당과 4대보험 vs 3.3% 공제 후 실수령액을 한 번에 비교합니다.</p>
+    <h1>2027 주휴수당 · 알바 월급 계산기</h1>
+    <p>2027년 고용노동부 공식 최저시급(10,700원 · 월 2,236,300원) 기준으로 주 15시간 이상 주휴수당 발생 조건을 자동 판별하고, 일급·주급·주휴수당과 2027 4대보험(국민연금 5.0%·건보 3.595%) vs 3.3% 실수령액을 비교합니다.</p>
   </header>
 
   <main>
     <section class="card">
-      <h2>1. 2026 주휴수당 · 알바 급여 계산기</h2>
+      <h2>1. 2027 주휴수당 · 알바 급여 계산기</h2>
       <div class="presets">
-        <button class="preset-btn active" type="button" onclick="setAlbaPreset(10320, 8, 5, 'yes', 'none', this)">풀타임 최저시급 (주 40시간)</button>
-        <button class="preset-btn" type="button" onclick="setAlbaPreset(10320, 5, 4, 'yes', 'none', this)">카페·매장 알바 (주 20시간)</button>
-        <button class="preset-btn" type="button" onclick="setAlbaPreset(11000, 8, 2, 'yes', 'none', this)">주말 알바 (시급 1.1만 · 주 16시간)</button>
-        <button class="preset-btn" type="button" onclick="setAlbaPreset(10320, 7, 2, 'yes', 'none', this)">초단시간 알바 (주 14시간 · 미발생)</button>
+        <button class="preset-btn active" type="button" onclick="setAlbaPreset(10700, 8, 5, 'yes', 'none', this)">2027 풀타임 최저시급 (주 40시간)</button>
+        <button class="preset-btn" type="button" onclick="setAlbaPreset(10700, 5, 4, 'yes', 'none', this)">카페·매장 알바 (주 20시간)</button>
+        <button class="preset-btn" type="button" onclick="setAlbaPreset(11500, 8, 2, 'yes', 'none', this)">주말 알바 (시급 1.15만 · 주 16시간)</button>
+        <button class="preset-btn" type="button" onclick="setAlbaPreset(10700, 7, 2, 'yes', 'none', this)">초단시간 알바 (주 14시간 · 미발생)</button>
       </div>
 
       <div class="grid-3">
         <div>
-          <label for="hourlyWage">시급 (원 · 2026 최저 10,320원)</label>
-          <input id="hourlyWage" type="number" step="10" min="1000" max="100000" value="10320" />
+          <label for="hourlyWage">시급 (원 · 2027 최저 10,700원)</label>
+          <input id="hourlyWage" type="number" step="10" min="1000" max="100000" value="10700" />
         </div>
         <div>
           <label for="dailyHours">1일 근무시간 (휴게시간 제외)</label>
@@ -177,7 +178,7 @@
         <div>
           <label for="taxMode">대표 실수령액 공제 기준</label>
           <select id="taxMode">
-            <option value="ins4" selected>4대보험 가입 (약 9.40%)</option>
+            <option value="ins4" selected>2027 4대보험 가입 (약 10.00%)</option>
             <option value="tax33">프리랜서 3.3% 공제</option>
             <option value="none">공제 없음 (세전 100%)</option>
           </select>
@@ -208,7 +209,7 @@
       </div>
 
       <div class="verdict-box" id="holidayVerdict">계산 중...</div>
-      <p class="disclaimer">※ 월 환산은 근로기준법 통상 기준인 월 평균 주수 4.345주(365일 ÷ 12개월 ÷ 7일)를 적용했습니다. 주 40시간·최저시급 10,320원 기준 월 소정근로시간은 209시간(세전 2,156,880원)입니다. 주 40시간을 초과하는 연장근로 수당(5인 이상 사업장 1.5배)은 별도 가산됩니다.</p>
+      <p class="disclaimer">※ 월 환산은 근로기준법 통상 기준인 월 평균 주수 4.345주(365일 ÷ 12개월 ÷ 7일)를 적용했습니다. 2027년 주 40시간·최저시급 10,700원 기준 월 소정근로시간은 209시간(세전 2,236,300원)입니다. 주 40시간을 초과하는 연장근로 수당(5인 이상 사업장 1.5배)은 별도 가산됩니다.</p>
     </section>
 
     <section class="card">
@@ -228,10 +229,11 @@
         </table>
       </div>
       <div class="cta-row">
-        <a class="cta" href="./net-salary-2026.html">2026 연봉 실수령액 · 월급표 계산하기 &rarr;</a>
-        <a class="cta secondary" href="./unemployment-benefit-calculator.html">2026 실업급여 수령액 계산기</a>
-        <a class="cta secondary" href="./salary-severance.html">알바·직장인 퇴직금 계산기</a>
+        <a class="cta" href="./net-salary-2027.html">2027 연봉 실수령액 · 4대보험 차액 계산하기 &rarr;</a>
+        <a class="cta secondary" href="./unemployment-benefit-calculator.html">2027 실업급여 수령액 계산기</a>
+        <a class="cta secondary" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">겨울 자취·살림 실속템 크리에이터샵 (34종)</a>
       </div>
+      <p class="disclaimer">※ 위 크리에이터샵 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
     </section>
 
     <section class="card">
@@ -270,7 +272,7 @@
 
   <script>
     const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
-    const MIN_WAGE_2026 = 10320;
+    const MIN_WAGE_2027 = 10700;
 
     function setAlbaPreset(wage, hours, days, attend, probation, btn) {
       document.getElementById("hourlyWage").value = wage;
@@ -305,8 +307,8 @@
       const monthlyHours = (weeklyHours === 40 && eligible) ? 209 : (weeklyHours + holidayHours) * 4.345;
       const monthlyGross = monthlyHours * appliedWage;
 
-      // 4대보험 근로자 부담률 (국민연금 4.5% + 건강 3.545% + 장기요양 0.4590775% + 고용 0.9% = 9.4040775%)
-      const ins4Rate = 0.045 + 0.03545 + (0.03545 * 0.1295) + 0.009;
+      // 2027 4대보험 근로자 부담률 (국민연금 5.0% + 건강 3.595% + 장기요양 0.499705% + 고용 0.9% = 9.994705%)
+      const ins4Rate = 0.050 + 0.03595 + (0.03595 * 0.1390) + 0.009;
       const ins4Ded = monthlyGross * ins4Rate;
       const tax33Ded = monthlyGross * 0.033;
 
@@ -328,7 +330,7 @@
       document.getElementById("resEffectiveWage").textContent = `주휴 포함 실질 시급 ${fmt(effectiveWage)}`;
 
       const verdictEl = document.getElementById("holidayVerdict");
-      const wageWarning = rawWage < MIN_WAGE_2026 ? ` ⚠️ 입력 시급(${fmt(rawWage)})이 2026 최저시급(${fmt(MIN_WAGE_2026)}) 미만입니다.` : "";
+      const wageWarning = rawWage < MIN_WAGE_2027 ? ` ⚠️ 입력 시급(${fmt(rawWage)})이 2027 최저시급(${fmt(MIN_WAGE_2027)}) 미만입니다.` : "";
       if (eligible) {
         verdictEl.className = "verdict-box";
         verdictEl.textContent = `✅ 주 ${weeklyHours.toFixed(1)}시간 근무 + 개근 조건 충족: 매주 주휴시간 ${holidayHours.toFixed(1)}시간(${fmt(weeklyHoliday)})이 추가되어 실질 시급이 약 ${fmt(effectiveWage)}으로 상승합니다.${wageWarning}`;
