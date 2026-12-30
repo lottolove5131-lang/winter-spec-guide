@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 자동차세 · 취득세 계산기 (cc별 세율·연납 공제·차령경감·전기차·경차·다자녀)</title>
-  <meta name="description" content="2026년 비영업 승용차 배기량(cc)별 자동차세·지방교육세 30%·차령별 경감(5~50%)·연납 공제·전기차 정액 13만 원과 신차·중고차 취득세(7%·경차 75만·전기차 140만·다자녀 감면)를 3초 만에 계산합니다." />
-  <meta property="og:title" content="2026 자동차세 · 취득세 계산기 (연납·차령경감·전기차·다자녀)" />
-  <meta property="og:description" content="배기량과 차량 연식만 입력하면 2026 자동차세 연납 할인액과 차령별 경감표, 신차·중고차 취득세까지 한 번에 확인하세요." />
+  <title>2027 자동차세 · 취득세 계산기 (1월 연납 4.58% 할인 · 차령경감 · 전기차 · 다자녀)</title>
+  <meta name="description" content="2027년 1월 자동차세 연납(2027.1.16~2.1, 공제율 5%·실질 약 4.58% 할인), 배기량(cc)별 세율·차령 경감(5~50%)·전기차 정액 13만 원과 신차·중고차 취득세를 3초 만에 계산합니다." />
+  <meta property="og:title" content="2027 자동차세 · 취득세 계산기 (1월 연납 4.58%·차령경감·전기차)" />
+  <meta property="og:description" content="배기량과 차량 연식만 입력하면 2027년 1월 자동차세 연납 할인액(1/16~2/1)과 차령별 경감표, 취득세까지 한 번에 확인하세요." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/car-tax-acquisition.html" />
   <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/car-tax-acquisition.html" />
@@ -113,6 +113,7 @@
 <body>
   <nav class="topnav">
     <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2027.html">2027 연봉 실수령액</a>
     <a href="./net-salary-2026.html">2026 연봉 실수령액</a>
     <a href="./weekly-holiday-pay.html">주휴수당·알바</a>
     <a class="active" href="./car-tax-acquisition.html">자동차세·취득세</a>
@@ -126,19 +127,19 @@
   </nav>
 
   <header>
-    <h1>2026 자동차세 · 취득세 계산기</h1>
-    <p>비영업 승용차 cc당 세율·지방교육세 30%·차령별 경감(5~50%)·연납 공제·전기차 정액 13만 원과 신차·중고차 취득세(경차·전기차·하이브리드·다자녀 감면)를 한 화면에서 바로 계산합니다.</p>
+    <h1>2027 자동차세 · 취득세 계산기</h1>
+    <p>2027년 1월 자동차세 연납(2027.1.16~2.1 · 공제율 5%, 실질 약 4.58% 할인), 비영업 승용차 cc당 세율·차령별 경감(5~50%)·전기차 정액 13만 원과 신차·중고차 취득세를 한 화면에서 계산합니다.</p>
   </header>
 
   <main>
     <section class="card">
-      <h2>1. 2026 자동차세 계산기 (연납 공제 · 차령 경감 · 전기차)</h2>
+      <h2>1. 2027 자동차세 계산기 (1월 연납 1/16~2/1 · 차령 경감 · 전기차)</h2>
       <div class="presets">
-        <button class="preset-btn active" type="button" onclick="setCarTaxPreset('noncomm', 1998, 2026, 'jan', this)">중형 2.0 (1,998cc · 신차)</button>
-        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 1598, 2022, 'jan', this)">준중형 1.6 (1,598cc · 5년차)</button>
-        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 998, 2026, 'jan', this)">경차 (998cc · 신차)</button>
-        <button class="preset-btn" type="button" onclick="setCarTaxPreset('ev', 0, 2026, 'jan', this)">전기차 (정액 13만 원)</button>
-        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 3470, 2019, 'jan', this)">대형 3.5 (3,470cc · 8년차)</button>
+        <button class="preset-btn active" type="button" onclick="setCarTaxPreset('noncomm', 1998, 2027, 'jan', this)">중형 2.0 (1,998cc · 신차)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 1598, 2023, 'jan', this)">준중형 1.6 (1,598cc · 5년차)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 998, 2027, 'jan', this)">경차 (998cc · 신차)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('ev', 0, 2027, 'jan', this)">전기차 (정액 13만 원)</button>
+        <button class="preset-btn" type="button" onclick="setCarTaxPreset('noncomm', 3470, 2020, 'jan', this)">대형 3.5 (3,470cc · 8년차)</button>
       </div>
 
       <div class="grid-2">
@@ -155,20 +156,20 @@
           <input id="cc" type="number" step="10" min="500" max="7000" value="1998" />
         </div>
         <div>
-          <label for="regYear">최초 등록 연도 (2026년 기준 차령 계산)</label>
+          <label for="regYear">최초 등록 연도 (2027년 기준 차령 계산)</label>
           <select id="regYear">
-            <option value="2026" selected>2026년 (1년차 · 경감 0%)</option>
-            <option value="2025">2025년 (2년차 · 경감 0%)</option>
-            <option value="2024">2024년 (3년차 · 경감 5%)</option>
-            <option value="2023">2023년 (4년차 · 경감 10%)</option>
-            <option value="2022">2022년 (5년차 · 경감 15%)</option>
-            <option value="2021">2021년 (6년차 · 경감 20%)</option>
-            <option value="2020">2020년 (7년차 · 경감 25%)</option>
-            <option value="2019">2019년 (8년차 · 경감 30%)</option>
-            <option value="2018">2018년 (9년차 · 경감 35%)</option>
-            <option value="2017">2017년 (10년차 · 경감 40%)</option>
-            <option value="2016">2016년 (11년차 · 경감 45%)</option>
-            <option value="2015">2015년 이전 (12년차 이상 · 최대 50%)</option>
+            <option value="2027" selected>2027년 (1년차 · 경감 0%)</option>
+            <option value="2026">2026년 (2년차 · 경감 0%)</option>
+            <option value="2025">2025년 (3년차 · 경감 5%)</option>
+            <option value="2024">2024년 (4년차 · 경감 10%)</option>
+            <option value="2023">2023년 (5년차 · 경감 15%)</option>
+            <option value="2022">2022년 (6년차 · 경감 20%)</option>
+            <option value="2021">2021년 (7년차 · 경감 25%)</option>
+            <option value="2020">2020년 (8년차 · 경감 30%)</option>
+            <option value="2019">2019년 (9년차 · 경감 35%)</option>
+            <option value="2018">2018년 (10년차 · 경감 40%)</option>
+            <option value="2017">2017년 (11년차 · 경감 45%)</option>
+            <option value="2016">2016년 이전 (12년차 이상 · 최대 50%)</option>
           </select>
         </div>
         <div>
@@ -356,6 +357,11 @@
           <p class="faq-a">신고한 실거래가와 행정안전부가 정한 차량 시가표준액(기준가액 × 연식별 잔가율)을 비교해 더 큰 금액에 취득세율이 부과됩니다.</p>
         </li>
       </ul>
+      <p class="disclaimer">※ 2027년 1월 자동차세 연납은 <strong>2027년 1월 16일~2월 1일</strong> 위택스(서울은 이택스)에서 신청·납부합니다. 아래 크리에이터샵 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+      <div class="cta-row">
+        <a class="cta" href="./net-salary-2027.html">2027 연봉 실수령액 계산기 &rarr;</a>
+        <a class="cta secondary" href="https://cshop.naver.com/life_specpick" target="_blank" rel="noopener">겨울 차량·자취 실속템 크리에이터샵 (34종)</a>
+      </div>
     </section>
   </main>
 
@@ -367,7 +373,7 @@
       <a href="./terms.html">이용약관</a>
       <a href="./picks/home/">겨울 살림 가이드</a>
     </div>
-    <div>© 2026 Winter Spec Guide · 본 페이지는 2026년 지방세법 기준 일반 정보 제공용 참고 계산기이며, 실제 납부 세액은 위택스(Wetax) 및 관할 지자체 고지서를 따릅니다.</div>
+    <div>© 2027 Winter Spec Guide · 본 페이지는 2027년 지방세법 기준 일반 정보 제공용 참고 계산기이며, 실제 납부 세액은 위택스(Wetax)·서울 이택스(ETAX) 및 관할 지자체 고지서를 따릅니다.</div>
   </footer>
 
   <script>
@@ -430,10 +436,10 @@
       const ccInput = document.getElementById("cc");
       ccInput.disabled = carType === "ev";
       const cc = Math.max(0, Number(ccInput.value) || 0);
-      const regYear = Number(document.getElementById("regYear").value) || 2026;
+      const regYear = Number(document.getElementById("regYear").value) || 2027;
       const prepay = document.getElementById("prepay").value;
 
-      const ageYears = Math.max(1, 2026 - regYear + 1);
+      const ageYears = Math.max(1, 2027 - regYear + 1);
       const r = calcCarTaxForAge(carType, cc, ageYears);
       const discFactor = getPrepayDiscountFactor(prepay);
       const saveAmt = floor10(r.annualTotal * discFactor);
