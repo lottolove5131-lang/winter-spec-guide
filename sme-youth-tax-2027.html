@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 연말정산 중소기업 취업자 소득세 감면 계산기 (청년 90% · 연 200만 원 · 경정청구)</title>
+  <meta name="description" content="2027년 연말정산(2026년 귀속) 중소기업 취업자 소득세 감면(청년 5년 90%, 60세 이상·장애인·경력단절 근로자 3년 70%, 연 200만 원 한도, 병역기간 최대 6년 차감)과 5년 경정청구 예상 환급액을 3초 만에 계산합니다." />
+  <meta property="og:title" content="2027 연말정산 중소기업 취업자 소득세 감면 계산기" />
+  <meta property="og:description" content="청년 90%·경력단절 70%·연 200만 원 한도 · 병역 차감 나이 판정 · 5년 경정청구 소급 환급 시뮬레이터." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/sme-youth-tax-2027.html" />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/sme-youth-tax-2027.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --green:#0f766e; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .notice-bar { background:#fff7ed; border-bottom:1px solid #fed7aa; color:#9a3412; font-size:0.85rem; padding:10px 16px; text-align:center; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:10px 16px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.86rem; font-weight:700; padding:7px 12px; border-radius:999px; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.45rem,4vw,2.1rem); letter-spacing:-0.4px; }
+    header p { margin:0 auto; max-width:740px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { border:1px solid #cbd5e1; background:#f8fafc; color:var(--navy); padding:8px 13px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
+    .preset-btn.active, .preset-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+    label { display:block; font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#fff; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.25rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    .metric .val.ok { color:var(--green); }
+    .metric .sub { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+    .status-banner { margin-top:14px; padding:12px 15px; border-radius:10px; font-size:0.9rem; font-weight:700; }
+    .status-banner.ok { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+    .status-banner.warn { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; font-size:0.9rem; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f8fafc; color:var(--navy); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 연말정산 중소기업 취업자 소득세 감면 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko"
+  }
+  </script>
+</head>
+<body>
+  <div class="notice-bar">
+    ※ 본 페이지는 생활경제·세무 정보 제공용 무료 시뮬레이터이며, 일부 외부 링크는 네이버 브랜드커넥트 활동이 포함될 수 있습니다.
+  </div>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2027.html">2027 연봉 실수령액</a>
+    <a href="./year-end-tax.html">고향사랑·월세 환급</a>
+    <a href="./mortgage-interest-tax-2027.html">주담대 이자공제</a>
+    <a class="active" href="./sme-youth-tax-2027.html">중소기업 소득세 감면</a>
+    <a href="./card-tax.html">카드 25% 공제</a>
+    <a href="./unemployment-benefit-calculator.html">실업급여</a>
+    <a href="./kpass-refund-2027.html">K-패스 환급</a>
+  </nav>
+  <header>
+    <h1>2027 연말정산 중소기업 취업자 소득세 감면 계산기</h1>
+    <p>청년 5년 90% · 고령자·장애인·경력단절 근로자(남성 포함·업종 무관) 3년 70% · 연 200만 원 한도 · 병역 차감 나이 판정 및 놓친 세금 경정청구 예상 환급액을 즉시 계산합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 대상 유형 및 연간 산출세액 입력</h2>
+      <div class="presets">
+        <button class="preset-btn active" type="button" onclick="setSmePreset('youth', 28, 0, 180, 1, 'eligible', this)">청년(만 28세) · 산출세액 180만</button>
+        <button class="preset-btn" type="button" onclick="setSmePreset('youth', 35, 21, 260, 1, 'eligible', this)">군필 청년(만 35세·군 21개월) · 260만</button>
+        <button class="preset-btn" type="button" onclick="setSmePreset('career', 39, 0, 210, 2, 'eligible', this)">경력단절(남성·여성) · 2년 경정청구</button>
+        <button class="preset-btn" type="button" onclick="setSmePreset('senior', 61, 0, 150, 1, 'eligible', this)">60세 이상·장애인 · 산출세액 150만</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="sType">감면 대상 유형 (2026년 귀속 기준)</label>
+          <select id="sType">
+            <option value="youth" selected>청년 (만 15~34세 · 5년간 90% 감면)</option>
+            <option value="career">경력단절 근로자 (남성 포함·업종 무관 · 3년간 70%)</option>
+            <option value="senior">만 60세 이상 고령자 (3년간 70%)</option>
+            <option value="disabled">장애인 (3년간 70%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sAge">근로계약 체결일 당시 만 나이 (세)</label>
+          <input id="sAge" type="number" step="1" min="15" max="80" value="28" />
+        </div>
+        <div>
+          <label for="sMilMonths">병역 복무 기간 (개월 · 최대 72개월 차감)</label>
+          <input id="sMilMonths" type="number" step="1" min="0" max="72" value="0" />
+        </div>
+        <div>
+          <label for="sCalcTax">연간 근로소득 산출세액 (만 원)</label>
+          <input id="sCalcTax" type="number" step="5" min="0" max="2000" value="180" />
+        </div>
+        <div>
+          <label for="sYears">누락분 경정청구 대상 연수 (1~5년)</label>
+          <select id="sYears">
+            <option value="1" selected>1년 (이번 연말정산 1개년)</option>
+            <option value="2">2년 소급 (경정청구 포함)</option>
+            <option value="3">3년 소급 (경정청구 포함)</option>
+            <option value="4">4년 소급 (청년 5년 내)</option>
+            <option value="5">5년 소급 (최대 5년 경정청구)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sIndustry">사업장 업종 구분</label>
+          <select id="sIndustry">
+            <option value="eligible" selected>감면 대상 중소기업 (제조·IT·도소매·일반서비스 등)</option>
+            <option value="excluded">제외 업종 (병·의원 보건업, 금융·보험, 법무·세무, 임대업 등)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="status-banner ok">판정 결과 계산 중...</div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">병역 차감 산정 나이</div>
+          <div class="val" id="resEffAge">만 28.0세</div>
+          <div class="sub" id="resRateDesc">감면율 90% · 5년</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">연간 소득세 감면액 (한도 200만)</div>
+          <div class="val hl" id="resIncomeSave">162만 원</div>
+          <div class="sub" id="resCapNote">연 200만 원 한도 내</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">지방소득세(10%) 포함 연 절세액</div>
+          <div class="val ok" id="resTotalYear">178만 원</div>
+          <div class="sub">국세 + 지방소득세 연계 절감</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">선택 연수 누적 예상 환급·절세</div>
+          <div class="val" id="resMultiSave">178만 원</div>
+          <div class="sub" id="resMultiNote">1개년 기준</div>
+        </div>
+      </div>
+      <p class="disclaimer">* 조세특례제한법 제30조(2026년 귀속 기준: 청년 5년 90% · 고령자/장애인/경력단절 3년 70%, 과세기간별 연 200만 원 한도)를 반영한 참고 시뮬레이터입니다. 실제 환급액은 근로소득세액공제 등 다른 공제 순서와 결정세액 한도에 따라 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 2026년 귀속 중소기업 취업자 소득세 감면 핵심 기준표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>대상 유형</th>
+            <th>핵심 자격 요건</th>
+            <th>감면율 · 기간</th>
+            <th>연간 한도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>청년</strong></td>
+            <td>취업일 만 15~34세 (군 복무 최대 6년 차감)</td>
+            <td><strong>5년간 90%</strong></td>
+            <td><strong>200만 원</strong></td>
+          </tr>
+          <tr>
+            <td><strong>경력단절 근로자</strong></td>
+            <td>중소기업 1년↑ 근무 후 퇴직, 2~15년 내 재취업 (남성 포함·업종 무관)</td>
+            <td><strong>3년간 70%</strong></td>
+            <td><strong>200만 원</strong></td>
+          </tr>
+          <tr>
+            <td><strong>60세 이상·장애인</strong></td>
+            <td>취업일 만 60세 이상 또는 등록 장애인 등</td>
+            <td><strong>3년간 70%</strong></td>
+            <td><strong>200만 원</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cta-row">
+        <a class="cta" href="https://blog.naver.com/lottolove5131" target="_blank" rel="noopener">네이버 블로그에서 2027 연말정산 전체 가이드 보기</a>
+        <a class="cta secondary" href="./mortgage-interest-tax-2027.html">주담대 이자 2,000만 공제 계산기</a>
+        <a class="cta secondary" href="./net-salary-2027.html">2027 연봉 실수령액 계산기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026-2027 생활금융 계산기 허브 · 본 시뮬레이터의 계산 예시는 이해를 돕기 위한 참고용이며 최종 세액은 국세청 홈택스 및 관할 세무서 기준을 확인하세요.</p>
+  </footer>
+
+  <script>
+    function fmtMan(v) {
+      return Math.round(v).toLocaleString('ko-KR') + '만 원';
+    }
+    function setSmePreset(type, age, mil, tax, yrs, ind, btn) {
+      document.getElementById('sType').value = type;
+      document.getElementById('sAge').value = age;
+      document.getElementById('sMilMonths').value = mil;
+      document.getElementById('sCalcTax').value = tax;
+      document.getElementById('sYears').value = String(yrs);
+      document.getElementById('sIndustry').value = ind;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      calcSme();
+    }
+    function calcSme() {
+      const type = document.getElementById('sType').value;
+      const age = Math.max(0, Number(document.getElementById('sAge').value) || 0);
+      const mil = Math.min(72, Math.max(0, Number(document.getElementById('sMilMonths').value) || 0));
+      const calcTax = Math.max(0, Number(document.getElementById('sCalcTax').value) || 0);
+      const yrs = Math.min(5, Math.max(1, Number(document.getElementById('sYears').value) || 1));
+      const ind = document.getElementById('sIndustry').value;
+
+      const effAge = Math.max(0, age - (mil / 12));
+      const isYouth = type === 'youth';
+      const rate = isYouth ? 0.9 : 0.7;
+      const maxDur = isYouth ? 5 : 3;
+
+      let eligible = true;
+      let reason = '';
+      if (ind === 'excluded') {
+        eligible = false;
+        reason = '제외 업종(병·의원 보건업, 금융·보험, 전문서비스업, 부동산 임대업 등)은 감면 대상이 아닙니다.';
+      } else if (isYouth && (effAge < 15 || effAge > 34.999)) {
+        eligible = false;
+        reason = '병역 차감 후 산정 나이가 만 15~34세 범위를 벗어나 청년 유형 적용이 어렵습니다(경력단절·장애인·고령자 해당 여부 확인).';
+      } else if (type === 'senior' && age < 60) {
+        eligible = false;
+        reason = '고령자 유형은 근로계약 체결일 기준 만 60세 이상이어야 합니다.';
+      }
+
+      const banner = document.getElementById('statusBanner');
+      if (eligible) {
+        banner.className = 'status-banner ok';
+        banner.textContent = '✅ 감면 요건 충족: 취업일로부터 ' + maxDur + '년간 근로소득세 ' + Math.round(rate * 100) + '% 감면(연간 최대 200만 원) 적용 가능 (2029년 말까지 취업 기한 연장 확정)';
+      } else {
+        banner.className = 'status-banner warn';
+        banner.textContent = '⚠️ ' + reason;
+      }
+
+      const rawSave = eligible ? calcTax * rate : 0;
+      const cappedSave = Math.min(200, rawSave);
+      const totalYear = cappedSave * 1.1;
+      const appliedYears = Math.min(yrs, maxDur);
+      const multiSave = totalYear * appliedYears;
+
+      document.getElementById('resEffAge').textContent = '만 ' + effAge.toFixed(1) + '세';
+      document.getElementById('resRateDesc').textContent = '감면율 ' + Math.round(rate * 100) + '% · 최대 ' + maxDur + '년';
+      document.getElementById('resIncomeSave').textContent = fmtMan(cappedSave);
+      document.getElementById('resCapNote').textContent = rawSave > 200 ? '한도 200만 원 적용 (초과분 제외)' : '연 200만 원 한도 내 전액';
+      document.getElementById('resTotalYear').textContent = fmtMan(totalYear);
+      document.getElementById('resMultiSave').textContent = fmtMan(multiSave);
+      document.getElementById('resMultiNote').textContent = appliedYears + '개년 적용 기준 (유형 최대 ' + maxDur + '년)';
+    }
+    ['sType', 'sAge', 'sMilMonths', 'sCalcTax', 'sYears', 'sIndustry'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcSme);
+      document.getElementById(id).addEventListener('change', calcSme);
+    });
+    calcSme();
+  </script>
+</body>
+</html>
