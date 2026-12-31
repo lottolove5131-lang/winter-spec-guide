@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 K-패스 대중교통비 환급액 계산기 (일반·청년·다자녀 50%·시차시간대 +30%p)</title>
+  <meta name="description" content="2027년 K-패스 대중교통비 환급률(일반 20%, 청년·어르신·2자녀 30%, 3자녀 이상 50%, 저소득 53.3%)과 출퇴근 시차시간대 추가 +30%p 인센티브를 반영해 월·연간 예상 환급액을 즉시 계산합니다." />
+  <meta property="og:title" content="2027 K-패스 대중교통비 환급액 계산기" />
+  <meta property="og:description" content="일반 20%부터 3자녀 50%·저소득 53.3%·시차시간대 +30%p까지 2027년 K-패스 예상 환급금을 3초 만에 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lottolove5131-lang.github.io/winter-spec-guide/kpass-refund-2027.html" />
+  <link rel="canonical" href="https://lottolove5131-lang.github.io/winter-spec-guide/kpass-refund-2027.html" />
+  <style>
+    :root { --bg:#f6f8fc; --card:#fff; --navy:#122b4d; --blue:#225ea8; --accent:#e8590c; --green:#0f766e; --text:#1f2937; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    .notice-bar { background:#fff7ed; border-bottom:1px solid #fed7aa; color:#9a3412; font-size:0.85rem; padding:10px 16px; text-align:center; }
+    .topnav { background:#0b1c36; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:10px 16px; }
+    .topnav a { color:#cbd5e1; text-decoration:none; font-size:0.88rem; font-weight:700; padding:7px 13px; border-radius:999px; }
+    .topnav a.active, .topnav a:hover { background:#225ea8; color:#fff; }
+    header { background:linear-gradient(135deg,#0f2442 0%,#1d4e89 100%); color:#fff; padding:34px 20px 40px; text-align:center; }
+    header h1 { margin:0 0 10px; font-size:clamp(1.45rem,4vw,2.1rem); letter-spacing:-0.4px; }
+    header p { margin:0 auto; max-width:720px; color:#dbeafe; font-size:0.96rem; }
+    main { max-width:960px; margin:26px auto 60px; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,36,66,0.05); }
+    h2 { margin:0 0 14px; font-size:1.28rem; color:var(--navy); border-left:4px solid var(--blue); padding-left:11px; }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { border:1px solid #cbd5e1; background:#f8fafc; color:var(--navy); padding:8px 13px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
+    .preset-btn.active, .preset-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    label { display:block; font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    input[type="number"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#fff; }
+    .result-box { margin-top:18px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+    .metric { background:#fff; border-radius:10px; padding:14px; text-align:center; border:1px solid #dbeafe; }
+    .metric .lbl { font-size:0.82rem; color:var(--muted); }
+    .metric .val { font-size:1.25rem; font-weight:800; color:var(--navy); margin-top:4px; }
+    .metric .val.hl { color:var(--accent); }
+    .metric .val.ok { color:var(--green); }
+    .metric .sub { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; font-size:0.9rem; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f8fafc; color:var(--navy); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; }
+    .cta.secondary { background:#225ea8; }
+    .disclaimer { font-size:0.82rem; color:var(--muted); margin-top:10px; }
+    footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px 40px; border-top:1px solid var(--border); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 K-패스 대중교통비 환급액 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko"
+  }
+  </script>
+</head>
+<body>
+  <div class="notice-bar">
+    ※ 본 페이지는 네이버 브랜드커넥트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.
+  </div>
+  <nav class="topnav">
+    <a href="./index.html">전기세 계산기</a>
+    <a href="./net-salary-2027.html">2027 연봉 실수령액</a>
+    <a href="./weekly-holiday-pay.html">주휴수당·알바</a>
+    <a href="./car-tax-acquisition.html">자동차세·취득세</a>
+    <a href="./jeonse-wolse-calculator.html">전월세 비교</a>
+    <a href="./unemployment-benefit-calculator.html">실업급여</a>
+    <a href="./salary-severance.html">퇴직금 계산기</a>
+    <a href="./gas-cashback.html">도시가스 캐시백</a>
+    <a class="active" href="./kpass-refund-2027.html">K-패스 환급</a>
+  </nav>
+  <header>
+    <h1>2027 K-패스 대중교통비 환급액 계산기</h1>
+    <p>일반 20% · 청년/어르신/2자녀 30% · 3자녀 이상 50% · 저소득 53.3% 기본 환급률과 출퇴근 시차시간대(+30%p) 인센티브까지 한 번에 계산합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 월 대중교통비 · 유형 · 시차 승차 입력</h2>
+      <div class="presets">
+        <button class="preset-btn active" type="button" onclick="setKpPreset('general', 80000, 40, 0, this)">일반 직장인 · 월 8만 원</button>
+        <button class="preset-btn" type="button" onclick="setKpPreset('youth', 90000, 44, 50, this)">청년·2자녀 · 시차 50%</button>
+        <button class="preset-btn" type="button" onclick="setKpPreset('multi3', 100000, 42, 0, this)">3자녀 다자녀 · 월 10만 원</button>
+        <button class="preset-btn" type="button" onclick="setKpPreset('low', 70000, 36, 30, this)">저소득층 · 시차 30%</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="kpType">K-패스 이용자 유형</label>
+          <select id="kpType">
+            <option value="general" selected>일반층 (기본 20%)</option>
+            <option value="youth">청년 · 어르신 · 다자녀 2자녀 (기본 30%)</option>
+            <option value="multi3">다자녀 3자녀 이상 (기본 50%)</option>
+            <option value="low">저소득층 (기본 53.3%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="kpSpend">월 대중교통 이용금액 (원)</label>
+          <input id="kpSpend" type="number" step="5000" min="0" max="500000" value="80000" />
+        </div>
+        <div>
+          <label for="kpTrips">월 이용 횟수 (15회 이상 시 환급)</label>
+          <input id="kpTrips" type="number" step="1" min="0" max="120" value="40" />
+        </div>
+        <div>
+          <label for="kpOffPeakPct">출퇴근 시차시간대 승차 비율 (%)</label>
+          <input id="kpOffPeakPct" type="number" step="10" min="0" max="100" value="0" />
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="metric">
+          <div class="lbl">월 예상 환급액</div>
+          <div class="val hl" id="kpMonthly">0원</div>
+          <div class="sub" id="kpStatus">월 15회 충족</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">연간 예상 환급액 (12개월)</div>
+          <div class="val ok" id="kpYearly">0원</div>
+          <div class="sub">동일 패턴 유지 가정</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">실효 환급률</div>
+          <div class="val" id="kpEffRate">20.0%</div>
+          <div class="sub" id="kpRateDetail">기본 20%</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">환급 후 월 실질 교통비</div>
+          <div class="val" id="kpNetCost">0원</div>
+          <div class="sub">월 지출 − 환급액</div>
+        </div>
+      </div>
+      <p class="disclaimer">※ 국토교통부 대도시권광역교통위원회 K-패스 기준(월 15회 이상 이용 시 일반 20%, 청년·어르신·2자녀 30%, 3자녀 이상 50%, 저소득 53.3% / 시차시간대 오전 4~7시·오전 9~10시·오후 4~5시·오후 7~8시 승차 시 +30%p 가산). 정률형과 정액패스(모두의카드) 중 더 유리한 금액이 자동 정산되며 실제 지급액은 카드사·지자체 정산 기준에 따릅니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 유형별 월 환급액 한눈에 비교 (현재 입력 금액 기준)</h2>
+      <table>
+        <thead>
+          <tr><th>이용자 유형</th><th>기본 환급률</th><th>시차시간대 적용 시</th><th>현재 월 지출 기준 기본 환급</th></tr>
+        </thead>
+        <tbody id="kpCompareRows"></tbody>
+      </table>
+      <div class="cta-row">
+        <a class="cta" href="https://mkt.shopping.naver.com/link/6939a9b3556d3d6897f9f5d7" target="_blank" rel="noopener sponsored">출퇴근·겨울 방한 큐레이션 샵 보기</a>
+        <a class="cta secondary" href="./net-salary-2027.html">2027 연봉 실수령액 계산기</a>
+        <a class="cta secondary" href="./gas-cashback.html">2027 도시가스 절약 캐시백 계산기</a>
+      </div>
+    </section>
+
+    <section class="card" style="background:#f8fafc;border:1px solid #cbd5e1;">
+      <h2>함께 읽으면 돈 아끼는 2027 실전 절세·지원금 해설 (네이버 블로그)</h2>
+      <p style="font-size:0.93rem;color:#475569;margin-bottom:12px;">계산기 결과를 실제 신청·절세로 연결할 수 있도록 핵심 기준을 공식 자료 기반으로 정리했습니다.</p>
+      <div class="cta-row">
+        <a class="cta secondary" href="https://blog.naver.com/lottolove5131/224537585530" target="_blank" rel="noopener">폐가전 무상방문수거 5개 기준·예약 방법</a>
+        <a class="cta secondary" href="https://blog.naver.com/lottolove5131/224536153587" target="_blank" rel="noopener">2027 연말정산 월세 세액공제 조건·계산</a>
+        <a class="cta secondary" href="https://blog.naver.com/lottolove5131/224534801139" target="_blank" rel="noopener">최저시급·주휴수당 계산 정리</a>
+        <a class="cta secondary" href="https://blog.naver.com/lottolove5131" target="_blank" rel="noopener">생활경제·절세 가이드 블로그 전체 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="margin-bottom:10px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <a href="./index.html" style="color:#475569;text-decoration:none;font-weight:700;">홈</a>
+      <a href="./about.html" style="color:#475569;text-decoration:none;font-weight:700;">사이트 소개</a>
+      <a href="./privacy.html" style="color:#475569;text-decoration:none;font-weight:700;">개인정보처리방침</a>
+      <a href="./terms.html" style="color:#475569;text-decoration:none;font-weight:700;">이용약관</a>
+    </div>
+    <div>© 2027 Winter Spec Guide · 본 계산기는 일반 정보 제공용 시뮬레이터이며, 공식 카드 등록·유형 검증은 K-패스 앱 및 공식 홈페이지에서 진행합니다.</div>
+  </footer>
+
+  <script>
+    const RATES = {
+      general: { label: '일반층', base: 0.20 },
+      youth: { label: '청년 · 어르신 · 다자녀(2자녀)', base: 0.30 },
+      multi3: { label: '다자녀(3자녀 이상)', base: 0.50 },
+      low: { label: '저소득층', base: 0.533 }
+    };
+    const fmt = n => Math.round(n).toLocaleString('ko-KR') + '원';
+    function setKpPreset(type, spend, trips, offPct, btn) {
+      document.getElementById('kpType').value = type;
+      document.getElementById('kpSpend').value = spend;
+      document.getElementById('kpTrips').value = trips;
+      document.getElementById('kpOffPeakPct').value = offPct;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      calcKp();
+    }
+    function calcKp() {
+      const type = document.getElementById('kpType').value;
+      const spend = Math.max(0, parseFloat(document.getElementById('kpSpend').value) || 0);
+      const trips = Math.max(0, parseInt(document.getElementById('kpTrips').value, 10) || 0);
+      const offPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('kpOffPeakPct').value) || 0)) / 100;
+      const base = RATES[type].base;
+      const eligible = trips >= 15;
+      const effRate = eligible ? (base * (1 - offPct) + (base + 0.30) * offPct) : 0;
+      const monthly = spend * effRate;
+      const yearly = monthly * 12;
+      document.getElementById('kpMonthly').textContent = fmt(monthly);
+      document.getElementById('kpYearly').textContent = fmt(yearly);
+      document.getElementById('kpStatus').textContent = eligible ? ('월 ' + trips + '회 (15회 기준 충족)') : ('월 ' + trips + '회 (15회 미만 미적용)');
+      document.getElementById('kpEffRate').textContent = (effRate * 100).toFixed(1) + '%';
+      document.getElementById('kpRateDetail').textContent = offPct > 0 ? ('기본 ' + (base*100).toFixed(1) + '% + 시차 ' + Math.round(offPct*100) + '%') : ('기본 ' + (base*100).toFixed(1) + '%');
+      document.getElementById('kpNetCost').textContent = fmt(Math.max(0, spend - monthly));
+
+      const tbody = document.getElementById('kpCompareRows');
+      tbody.innerHTML = Object.entries(RATES).map(([k, v]) => {
+        const ref = eligible ? fmt(spend * v.base) : '0원 (15회 미만)';
+        const hl = k === type ? ' style="background:#eff6ff;font-weight:700;"' : '';
+        return '<tr' + hl + '><td>' + v.label + '</td><td>' + (v.base * 100).toFixed(1) + '%</td><td>' + ((v.base + 0.30) * 100).toFixed(1) + '%</td><td>' + ref + '</td></tr>';
+      }).join('');
+    }
+    ['kpType', 'kpSpend', 'kpTrips', 'kpOffPeakPct'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcKp);
+      document.getElementById(id).addEventListener('change', calcKp);
+    });
+    calcKp();
+  </script>
+</body>
+</html>
